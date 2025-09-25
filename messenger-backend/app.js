@@ -6,7 +6,6 @@ const session = require("express-session");
 const passport = require("passport");
 require('dotenv').config();
 require('./config/passport');
-const db = require('./db/queries')
 const prisma = require('./db/prisma')
 const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
 const cors = require('cors');
@@ -56,9 +55,13 @@ app.use((req, res, next) => {
 //router
 const indexRouter = require("./routes/indexRouter")
 const loginRouter = require('./routes/loginRouter')
+const chatRoomRouter = require('./routes/chatRoomRouter')
+const profileRouter = require('./routes/profileRouter')
 
-app.use("/", indexRouter);
+app.use("/", indexRouter)
 app.use('/access', loginRouter)
+app.use('/chat', chatRoomRouter)
+app.use('/profile', profileRouter)
 
 // Error middleware: Every thrown error in the application or the previous middleware function calling `next` with an error as an argument will eventually go to this middleware function
 app.use((error, req, res, next) => {

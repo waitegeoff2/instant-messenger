@@ -2,6 +2,9 @@ const { Router } = require("express");
 const loginRouter = Router();
 const loginController = require('../controllers/loginController')
 
+//add user
+loginRouter.post('/newuser', loginController.addUser)
+
 //log in
 loginRouter.post(
       "/login", function(req, res, next) {
@@ -33,3 +36,5 @@ loginRouter.get("/logout", (req, res, next) => {
     res.json({ message: 'logged out' });
   });
 });
+
+module.exports = loginRouter;

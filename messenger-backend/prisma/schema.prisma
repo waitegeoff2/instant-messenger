@@ -20,7 +20,31 @@ model User {
   name  String   @db.VarChar(255)
   username  String   @unique
   password  String   @db.VarChar(255)
+  screenname  String?   @db.VarChar(40)
+  bio   String?    @db.Text //for longer text content
+  age   Int?
+  profilepic   String? //filepath here??
+  contacts  Contact[]
+  outgoingmessage   Message[]  @relation("sender")
+  incomingmessage   Message[]  @relation("receiver")
 }
+
+model Contact {
+  id    Int      @id @default(autoincrement())
+  contact  User @relation(fields: [contactId], references: [id])
+  contactId Int
+}
+
+model Message {
+  id    Int      @id @default(autoincrement())
+  sender  User @relation("sender",fields: [senderId], references: [id])
+  senderId  Int
+  receiver  User @relation("receiver",fields: [receiverId], references: [id])
+  receiverId  Int
+  sendTime  DateTime  @default(now())
+}
+
+//for holding session cookies
 
 model Session {
   id        String   @id
