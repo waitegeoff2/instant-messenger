@@ -7,16 +7,23 @@ const passport = require("passport");
 require('dotenv').config();
 require('./config/passport');
 const db = require('./db/queries')
-const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
 const prisma = require('./db/prisma')
+const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
+const cors = require('cors');
 
 //this allows the app to parse form data into req.
 app.use(express.urlencoded({ extended: true }));
+
+//LOOK AT THE EXPRESS CORS MIDDLEWARE NEXT TIME (https://expressjs.com/en/resources/middleware/cors.html#enabling-cors-pre-flight)
+app.use(cors())
+
+app.use(express.json())
 
 //static assets path (CSS, etc.)
 const assetsPath = path.join(__dirname, "public");
 app.use(express.static(assetsPath));
 
+//store sessions using prisma
 //store sessions using prisma
 app.use(
   session({
@@ -51,15 +58,12 @@ const indexRouter = require("./routes/indexRouter")
 
 app.use("/", indexRouter);
 
-//(err, req, res, next). Express recognizes this signature as an error-handling middleware. 
-// These middleware functions should be placed at the end 
-// of your middleware stack, after all other app.use() and route definitions.
-app.use((err, req, res, next) => {
-  console.error(err.stack); // Log the error for debugging
-  res.status(err.statusCode || 500).json({
-    message: err.message || 'Something went wrong!',
-    status: err.statusCode || 500
-  });
+// Error middleware: Every thrown error in the application or the previous middleware function calling `next` with an error as an argument will eventually go to this middleware function
+app.use((error, req, res, next) => {
+  console.error(`Uhoh something went wrong: ${error}`);
+  //with throw new Error("OH NO!");
+  // You will  see an OH NO! in the page, with a status code of 500 that can be seen in the network tab of the dev tools
+  res.status(500).send(error);
 });
 
 
