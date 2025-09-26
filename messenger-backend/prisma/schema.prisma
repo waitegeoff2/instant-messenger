@@ -24,18 +24,29 @@ model User {
   bio   String?    @db.Text //for longer text content
   age   Int?
   profilepic   String? //filepath here??
-  //contains an array of ids that represent that person's contacts. on friendship, update BOTH users's contact lists
-  contacts  Contact[]
+  //LOOK AT THIS NEXT: https://www.prisma.io/docs/orm/prisma-schema/data-model/relations/self-relations#many-to-many-self-relations 
+  //this users contacts
+  contacts  Contact[]   @relation("UsersFriends")
+  //these people are contacts of (aka THIS USER)
+  contactedby Contact[]  @relation("FriendsofUser") 
   friendrequest  Request[]
   outgoingmessage   Message[]  @relation("sender")
   incomingmessage   Message[]  @relation("receiver")
 }
 
-model Contact {
-  id    Int      @id @default(autoincrement())
-  contact  User @relation(fields: [contactId], references: [id])
-  contactId Int
-}
+// model Contact {
+//   id    Int      @id @default(autoincrement())
+//   //this references the USER, not the person the user is becoming friends with.....
+//   //references the user
+//   user  User @relation("contactConnect", fields: [userId], references: [id])
+//   userId Int
+//   //the user's contact
+//   //OR JUST STORE THEIR NAME AND STUFF HERE
+//   contact  User @relation("contactConnect", fields: [contactId], references: [id])
+//   contactId Int
+
+
+// }
 
 model Request {
   id    Int      @id @default(autoincrement())

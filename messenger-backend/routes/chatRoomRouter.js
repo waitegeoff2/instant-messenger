@@ -9,7 +9,7 @@ const chatRoomController = require('../controllers/chatRoomController')
 //open chat room, get a list of your friends to populate the main page
 //NEXT STEPS: seed db for two friends, see if you can pull them up using session cookies (with req into the chatroomcontroller)
 //TEST THIS TO TEST SESSION (pull id from session variable and get friends)
-    //chatRoomRouter.get('/', chatRoomRouter.getFriends)
+    chatRoomRouter.get('/', chatRoomRouter.getContacts)
 
 //on pressing "send" button in chat. Post a new message to the db using your id and friends id (in sender and receiver respectively)
     // chatRoomRouter.post('/:contactId/new')

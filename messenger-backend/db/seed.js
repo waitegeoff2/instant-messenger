@@ -2,6 +2,7 @@
 
 const prisma = require('./prisma');
 
+//1 and 2 are now each other's contacts
 async function main() {
 
     await prisma.contact.create({
@@ -19,4 +20,4 @@ async function main() {
     });
 }
 
-main()
+
