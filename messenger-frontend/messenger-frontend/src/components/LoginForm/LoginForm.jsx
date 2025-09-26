@@ -33,6 +33,27 @@ export default function LoginForm() {
             });
     }
 
+    async function handleLogOut(e) {
+        e.preventDefault()
+
+        fetch(`http://localhost:3000/access/logout`, { 
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            })
+            .then((response) => {
+                return response.json();
+            })
+            .then((response) => { 
+                console.log(response)
+            })
+            .catch((err) => {
+                console.log(err);
+        });
+
+    }
+
     return (
     <div className="registration-section">
             <h2>Login:</h2>
@@ -65,6 +86,7 @@ export default function LoginForm() {
             </form>
             <span>Not a member? <Link to ="/register">Register here.</Link></span>
 
+        <button onClick={handleLogOut}>Logout</button>
         </div>
     )
 }
