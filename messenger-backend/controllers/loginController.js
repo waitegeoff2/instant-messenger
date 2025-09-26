@@ -18,7 +18,7 @@ const validateUser = [
     .notEmpty().withMessage(`Password ${emptyErr}`)
     .isLength({ min: 8 }).withMessage('Password must be at least 8 characters long'),
     body('confirmpassword')
-        .notEmpty().withMessage(`Confirm Password ${lengthErr}`)
+        .notEmpty().withMessage(`Confirm Password ${emptyErr}`)
         .custom((value, { req }) => {
             if (value !== req.body.password) {
                 throw new Error(`${pwMatchErr}`);
@@ -33,7 +33,7 @@ async(req, res, next) => {
     //display errors if any
     const errors = validationResult(req)
     if (!errors.isEmpty()) {
-      return res.status(400).json({ message: errors }); //I think this returns an errors array that you can map (CHECK)
+      return res.status(400).json(errors); //I think this returns an errors array that you can map (CHECK)
     }
 
 //if valid, put values into db
@@ -46,7 +46,7 @@ async(req, res, next) => {
         const hashedPassword = await bcrypt.hash(req.body.password, 10);
         await db.addUser(name, username, hashedPassword);
 
-        res.json('user created');
+        res.json(true);
     } catch(error){
         console.error(error);
         next(error);

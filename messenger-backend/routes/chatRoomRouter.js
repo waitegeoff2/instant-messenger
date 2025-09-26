@@ -16,5 +16,8 @@ const chatRoomController = require('../controllers/chatRoomController')
 //use that friends id to return a list of messages sent and received from them (order most recent last)
     // chatRoomRouter.get('/:contactId')
 
+//send a friend request to that person. Going to enter email and FIND USER by that email. then put a friend request in their user model. 
+    //chatRoomRouter.post('/:contactId')
+
 
 module.exports = chatRoomRouter;

@@ -1,5 +1,6 @@
 const { Router } = require("express");
 const loginRouter = Router();
+const passport = require("passport");
 const loginController = require('../controllers/loginController')
 
 //add user
@@ -8,13 +9,13 @@ loginRouter.post('/newuser', loginController.addUser)
 //log in
 loginRouter.post(
       "/login", function(req, res, next) {
-    passport.authenticate('local', function(err, user, info) {
+    passport.authenticate('local', function(error, user, info) {
         if (error) {
             return next(error); // Handle server errors
         }
         if (!user) {
             // Authentication failed
-            return res.status(401).json({ message: info.message || 'Authentication failed' });
+            return res.status(401).json(false);
         }
         req.logIn(user, function(err) {
             if (err) {
@@ -25,6 +26,7 @@ loginRouter.post(
         });
     })(req, res, next);
 });
+
 
 //log out (passport adds a logout function to the req object)
 loginRouter.get("/logout", (req, res, next) => {
