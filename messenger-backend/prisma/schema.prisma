@@ -25,6 +25,7 @@ model User {
   age   Int?
   profilepic   String? //filepath here??
   contacts  Contact[]
+  friendrequest  Request[]
   outgoingmessage   Message[]  @relation("sender")
   incomingmessage   Message[]  @relation("receiver")
 }
@@ -33,6 +34,13 @@ model Contact {
   id    Int      @id @default(autoincrement())
   contact  User @relation(fields: [contactId], references: [id])
   contactId Int
+}
+
+model Request {
+  id    Int      @id @default(autoincrement())
+  //the user who sent the friend request
+  from   User @relation(fields: [fromId], references: [id])
+  fromId Int
 }
 
 model Message {
