@@ -9,7 +9,7 @@ export default function SignUpForm() {
     const [confirmPassword, setConfirmPassword] = useState('');
     //get from backend
     const [errArray, setErrArray] = useState([]);
-    const apiUrl = import.meta.env.VITE_API_LINK;
+    const apiUrl = import.meta.env.VITE_API_LINK
     const navigate = useNavigate()
 
     console.log(apiUrl)
@@ -18,20 +18,25 @@ export default function SignUpForm() {
         e.preventDefault()
 
         //if validation form returns true, continue with submission
-        fetch(`${apiUrl}/access/newuser`, { 
+        fetch(`http://localhost:3000/access/newuser`, { 
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, username, password, confirmPassword }), 
+        body: JSON.stringify({ name, username, password, confirmpassword: confirmPassword }), 
         })
         .then((response) => {
             return response.json();
         })
-        .then((response) => {  
-            //this will be errors or not 
+        .then((response) => { 
             console.log(response)
-            navigate('/');
+            if(response == true) {
+                console.log('success')
+                navigate('/')
+            } else {
+                setErrArray(response.errors)
+            }
+            // navigate('/');
         })
         .catch((err) => {
             console.log(err);
@@ -42,9 +47,9 @@ export default function SignUpForm() {
         <div className="registration-section">
             <h2>Register:</h2>
             <ul className="errors-list">
-            {/* {errArray.map((error, index) =>(
-                <li key={index}>{error}</li>
-            ))} */}
+            {errArray && errArray.map((error, index) =>(
+                <li key={index}>{error.msg}</li>
+            ))}
             </ul>
             <form className="registration-form" onSubmit={handleSubmit}>
                 <label htmlFor="name">Full Name:</label>
