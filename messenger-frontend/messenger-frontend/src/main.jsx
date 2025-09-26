@@ -5,6 +5,7 @@ import { createBrowserRouter, RouterProvider, Navigate } from "react-router";
 import './index.css'
 import App from './App.jsx'
 import ChatRoom from './pages/ChatRoom/ChatRoom.jsx'
+import Register from './pages/Register/Register.jsx'
 
 const router = createBrowserRouter([
   {
@@ -13,15 +14,11 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/chatroom" replace /> },
       { path: '/chatroom', element: <ChatRoom /> },
-      // { path: '/photos', element: <Photo /> },
-      //to use in get request
-      // { path: '/photos/:photoId', element: <Photo /> },
-      // { path: '/highscores', element: <HighScoreList />}
+      { path: '/register', element: <Register /> },
     ],
   },
   // {
-  //   path: 'highscores',
-  //   element: <HighScoreList />
+  //   other top level routes
   // },
 ]);
 
