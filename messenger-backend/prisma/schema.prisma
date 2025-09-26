@@ -24,6 +24,7 @@ model User {
   bio   String?    @db.Text //for longer text content
   age   Int?
   profilepic   String? //filepath here??
+  //contains an array of ids that represent that person's contacts. on friendship, update BOTH users's contact lists
   contacts  Contact[]
   friendrequest  Request[]
   outgoingmessage   Message[]  @relation("sender")
