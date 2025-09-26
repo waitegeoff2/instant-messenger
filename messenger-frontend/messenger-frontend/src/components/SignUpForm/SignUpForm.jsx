@@ -31,7 +31,7 @@ export default function SignUpForm() {
         .then((response) => { 
             console.log(response)
             if(response == true) {
-                console.log('success')
+                console.log('user created')
                 navigate('/')
             } else {
                 setErrArray(response.errors)

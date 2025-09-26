@@ -5,14 +5,14 @@ export default function LoginForm() {
     //handle submit (make post request to api, get JWT token back)
     const [username, setUserName] = useState('');
     const [password, setPassword] = useState('');
-    const [errArray, setErrArray] = useState([]);
+    const [errMessage, setErrMessage] = useState(null);
     const apiUrl = import.meta.env.VITE_API_LINK;
+    console.log(apiUrl)
 
    async function handleSubmit(e) {
         e.preventDefault()
         //if validation form returns true, continue with submission
-        if(validateForm()) {
-            fetch(`${apiUrl}/login`, { 
+            fetch(`http://localhost:3000/access/login`, { 
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -22,39 +22,21 @@ export default function LoginForm() {
             .then((response) => {
                 return response.json();
             })
-            .then((response) => {   
-                if(response.message == 'Unauthorized') {
-                    // add to errors array
-                    let newErrors = [];
-                    newErrors.push('Invalid credentials.')
-                    setErrArray(newErrors)
-                } else {
-                    let data = response.token
-                    localStorage.setItem('jwtToken', data)
-                    setTriggerJwt('new')
-                    console.log("token put into localStorage")
-                    navigate('/');
-                }
+            .then((response) => { 
+                if(response==false) {
+                    setErrMessage('Invalid credentials')
+                }  
                 console.log(response)
             })
             .catch((err) => {
                 console.log(err);
             });
-        } else {
-            //if form isn't legit, don't submit
-            console.log('Form has errors, cannot submit.');
-        }
     }
 
     return (
     <div className="registration-section">
             <h2>Login:</h2>
-            <ul className="errors-list">
-                {/* get this from backend
-                {errArray.map((error) =>(
-                    <li>{error}</li>
-                ))} */}
-            </ul>
+            {errMessage && <span>{errMessage}</span>}
             <form className="registration-form" onSubmit={handleSubmit}>
                 <div className="form-section">
                     <label htmlFor="name">Username:</label>
