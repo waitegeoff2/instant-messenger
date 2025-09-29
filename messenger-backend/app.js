@@ -57,11 +57,13 @@ const indexRouter = require("./routes/indexRouter")
 const loginRouter = require('./routes/loginRouter')
 const chatRoomRouter = require('./routes/chatRoomRouter')
 const profileRouter = require('./routes/profileRouter')
+const contactRouter = require('./routes/contactRouter')
 
 app.use("/", indexRouter)
 app.use('/access', loginRouter)
 app.use('/chat', chatRoomRouter)
 app.use('/profile', profileRouter)
+app.use('/contact')
 
 // Error middleware: Every thrown error in the application or the previous middleware function calling `next` with an error as an argument will eventually go to this middleware function
 app.use((error, req, res, next) => {

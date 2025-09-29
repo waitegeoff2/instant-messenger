@@ -25,10 +25,10 @@ model User {
   age   Int?
   profilepic   String? //filepath here??
   //LOOK AT THIS NEXT: https://www.prisma.io/docs/orm/prisma-schema/data-model/relations/self-relations#many-to-many-self-relations 
-  //this users contacts
-  contacts  Contact[]   @relation("UsersFriends")
-  //these people are contacts of (aka THIS USER)
-  contactedby Contact[]  @relation("FriendsofUser") 
+  //the users in this users' friends list
+  contacts  User[]   @relation("UserFriends")
+  //the users who have this user in their friends list
+  contactof User[]  @relation("UserFriends") 
   friendrequest  Request[]
   outgoingmessage   Message[]  @relation("sender")
   incomingmessage   Message[]  @relation("receiver")
