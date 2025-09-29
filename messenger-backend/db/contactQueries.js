@@ -1,5 +1,26 @@
 const prisma = require('./prisma');
 
+async function findUserByEmail(userEmail) {
+    try {
+        const user2Id = await prisma.user.findUnique({
+            where: {
+                email: user2email,
+            },
+            select: {
+                id: true,
+            }
+        })
+
+        if (user) {
+            return user2Id;
+        } else {
+            return null; // User not found
+        }
+        } catch (error) {
+            console.error("Couldn't find user:", error);
+        }
+}
+
 async function addContact(user1Id, user2Id) {
     try {
         await prisma.user.update({
@@ -39,4 +60,5 @@ async function addContact(user1Id, user2Id) {
 
 module.exports = {
     addContact,
+    findUserByEmail,
 }

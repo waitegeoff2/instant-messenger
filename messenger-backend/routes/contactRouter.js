@@ -8,6 +8,6 @@ const contactController = require('../controllers/contactController')
     //chatRoomRouter.post('/:contactId')
 
 //if friend request is accepted, add friend
-chatRoomRouter.post('/addfriend', chatRoomController.addContact)
+contactRouter.post('/addfriend', contactController.addContact)
 
 module.exports = contactRouter;
