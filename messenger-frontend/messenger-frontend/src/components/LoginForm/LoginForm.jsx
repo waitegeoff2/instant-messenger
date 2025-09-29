@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from 'react-router-dom'
 
-export default function LoginForm() {
+export default function LoginForm({ setAuthenticated }) {
     //handle submit (make post request to api, get JWT token back)
     const [username, setUserName] = useState('');
     const [password, setPassword] = useState('');
@@ -25,7 +25,9 @@ export default function LoginForm() {
             .then((response) => { 
                 if(response==false) {
                     setErrMessage('Invalid credentials')
-                }  
+                } else {
+                    setAuthenticated(true)
+                }
                 console.log(response)
             })
             .catch((err) => {
