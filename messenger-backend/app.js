@@ -15,10 +15,11 @@ app.use(express.urlencoded({ extended: true }));
 
 //LOOK AT THE EXPRESS CORS MIDDLEWARE NEXT TIME (https://expressjs.com/en/resources/middleware/cors.html#enabling-cors-pre-flight)
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
-  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  origin: 'http://localhost:5173', // process.env.FRONTEND_URL,
   credentials: true
 }));
+
+console.log(process.env.FRONTEND_URL)
 
 app.use(express.json())
 
@@ -31,6 +32,7 @@ app.use(express.static(assetsPath));
 app.use(
   session({
      cookie: {
+     sameSite: 'none',
      maxAge: 7 * 24 * 60 * 60 * 1000 // ms
     },
     secret: process.env.SESSION_SECRET,
@@ -46,7 +48,6 @@ app.use(
     )
   })
 );
-app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 

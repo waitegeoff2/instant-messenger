@@ -4,6 +4,11 @@ const passport = require("passport");
 const prisma = require("../db/prisma");
 const LocalStrategy = require('passport-local').Strategy;
 const bcrypt = require("bcryptjs");
+//JWT imports
+const JwtStrategy = require('passport-jwt').Strategy;
+const ExtractJwt = require('passport-jwt').ExtractJwt;
+const jwtSecret = process.env.JWT_SECRET; // Use a strong, environment variable for production
+require('dotenv').config();
 
 //PASSPORT PASSWORD/COOKIE FUNCTIONS (UPDATE)
 //passport middleware - match un and pw
@@ -37,22 +42,27 @@ passport.use(
     }
   })
 );
-//function TWO and THREE:
-//allowing users to log in and stay logged in as they move around
-//creates a cookie called connect.sid that is stored in the user's browser 
-passport.serializeUser((user, done) => {
-  done(null, user.id);
-});
 
-passport.deserializeUser(async (id, done) => {
+//JWT strategy for token verification
+const jwtOptions = {
+  jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+  secretOrKey: jwtSecret,
+};
+
+//verification strategy. get the user and return it
+passport.use(new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
   try {
     const user = await prisma.user.findFirst({
-    where: {
-        id: id,
-    },
-    });
-    done(null, user);
-  } catch(err) {
-    done(err);
+        where: {
+            id: jwt_payload.id,
+        },
+        }); // Assuming payload contains user ID
+    if (user) {
+      return done(null, user);
+    } else {
+      return done(null, false);
+    }
+  } catch (err) {
+    return done(err);
   }
-});
+}));
