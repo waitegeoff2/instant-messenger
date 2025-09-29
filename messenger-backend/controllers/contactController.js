@@ -3,7 +3,7 @@ const db = require('../db/contactQueries')
 async function addContact(req, res, next) {
    try {
         //should give userId
-        console.log(req.session.passport.user)
+        console.trace(req.user)
         const user1Id = req.session.passport.user;
         const user2email = req.body.email; //??????
         //find user 2's id given their email

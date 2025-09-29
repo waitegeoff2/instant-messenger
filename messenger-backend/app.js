@@ -14,7 +14,11 @@ const cors = require('cors');
 app.use(express.urlencoded({ extended: true }));
 
 //LOOK AT THE EXPRESS CORS MIDDLEWARE NEXT TIME (https://expressjs.com/en/resources/middleware/cors.html#enabling-cors-pre-flight)
-app.use(cors())
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  credentials: true
+}));
 
 app.use(express.json())
 
@@ -42,6 +46,7 @@ app.use(
     )
   })
 );
+app.use(passport.initialize());
 app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 
@@ -63,7 +68,7 @@ app.use("/", indexRouter)
 app.use('/access', loginRouter)
 app.use('/chat', chatRoomRouter)
 app.use('/profile', profileRouter)
-app.use('/contact')
+app.use('/contact', contactRouter)
 
 // Error middleware: Every thrown error in the application or the previous middleware function calling `next` with an error as an argument will eventually go to this middleware function
 app.use((error, req, res, next) => {
