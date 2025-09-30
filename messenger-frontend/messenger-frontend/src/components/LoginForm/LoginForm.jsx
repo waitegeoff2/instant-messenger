@@ -39,28 +39,6 @@ export default function LoginForm({ setAuthenticated }) {
             });
     }
 
-    async function handleLogOut() {
-        fetch(`${apiUrl}/access/logout`, { 
-            method: 'GET',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            })
-            .then((response) => {
-                return response.json();
-                
-            })
-            .then((response) => {   
-                console.log(response)
-                localStorage.removeItem("jwtToken")
-                //setTriggerJwt('logged out')
-                //setUser(null)
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-    }
-
     return (
     <div className="registration-section">
             <h2>Login:</h2>
@@ -93,7 +71,6 @@ export default function LoginForm({ setAuthenticated }) {
             </form>
             <span>Not a member? <Link to ="/register">Register here.</Link></span>
 
-        <button onClick={handleLogOut}>Logout</button>
         </div>
     )
 }

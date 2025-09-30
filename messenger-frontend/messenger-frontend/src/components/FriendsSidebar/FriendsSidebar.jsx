@@ -53,12 +53,14 @@ export default function FriendsSidebar({ friends }) {
     const closeModal = () => setIsModalOpen(false);
 
     async function handleRequest(e){
+        const token = localStorage.getItem('jwtToken');
         e.preventDefault();
         try {
             await fetch(`${apiUrl}/contact/request`, {
                 method: 'POST',
                 headers: {
                 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
                 // Add any other necessary headers, e.g., Authorization tokens
                 },
                 body: JSON.stringify({ contactEmail }),

@@ -5,6 +5,7 @@ import NavBar from './components/NavBar/NavBar';
 export default function App() {
     const apiUrl = import.meta.env.VITE_API_LINK;
     const [userLoggedIn, setUserLoggedIn] = useState(false)
+    const [authenticated, setAuthenticated] = useState(false)
     // const [user, setUser] = useState(null);
     // const [triggerJwt, setTriggerJwt] = useState(null);
 
@@ -37,8 +38,8 @@ export default function App() {
 
   return (
     <>
-      <NavBar />
-      <Outlet />
+      <NavBar authenticated={authenticated} setAuthenticated={setAuthenticated} />
+      <Outlet context={{ authenticated, setAuthenticated }}  />
     </>
   )
 }
