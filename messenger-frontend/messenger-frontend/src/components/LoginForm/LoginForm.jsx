@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom'
 
 export default function LoginForm({ setAuthenticated }) {
     //handle submit (make post request to api, get JWT token back)
+    const{ setTriggerJwt } = useOutletContext();
     const [username, setUserName] = useState('');
     const [password, setPassword] = useState('');
     const [errMessage, setErrMessage] = useState(null);
     const apiUrl = import.meta.env.VITE_API_LINK;
-    console.log(apiUrl)
 
    async function handleSubmit(e) {
         e.preventDefault()
         //if validation form returns true, continue with submission
-            fetch(`http://localhost:3000/access/login`, { 
+            fetch(`${apiUrl}/access/login`, { 
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -27,6 +27,10 @@ export default function LoginForm({ setAuthenticated }) {
                     setErrMessage('Invalid credentials')
                 } else {
                     setAuthenticated(true)
+                    let data = response.token
+                    localStorage.setItem('jwtToken', data)
+                    // setTriggerJwt('new') ADD
+                    console.log("token put into localStorage")
                 }
                 console.log(response)
             })
@@ -35,10 +39,9 @@ export default function LoginForm({ setAuthenticated }) {
             });
     }
 
-    async function handleLogOut(e) {
-        e.preventDefault()
+    async function handleLogOut() {
 
-        fetch(`http://localhost:3000/access/logout`, { 
+        fetch(`${apiUrl}/access/logout`, { 
             method: 'GET',
             headers: {
               'Content-Type': 'application/json',
@@ -46,14 +49,17 @@ export default function LoginForm({ setAuthenticated }) {
             })
             .then((response) => {
                 return response.json();
+                
             })
-            .then((response) => { 
+            .then((response) => {   
                 console.log(response)
+                localStorage.removeItem("jwtToken")
+                //setTriggerJwt('logged out')
+                //setUser(null)
             })
             .catch((err) => {
                 console.log(err);
-        });
-
+            });
     }
 
     return (
