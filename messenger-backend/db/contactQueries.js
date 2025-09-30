@@ -4,18 +4,14 @@ async function findUserByEmail(userEmail) {
     try {
         const user2Id = await prisma.user.findUnique({
             where: {
-                email: user2email,
+                username: userEmail,
             },
             select: {
                 id: true,
             }
         })
-
-        if (user) {
-            return user2Id;
-        } else {
-            return null; // User not found
-        }
+            
+            return user2Id.id;
         } catch (error) {
             console.error("Couldn't find user:", error);
         }

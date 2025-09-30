@@ -28,31 +28,23 @@ model User {
   //the users in this users' friends list
   contacts  User[]   @relation("UserFriends")
   //the users who have this user in their friends list
-  contactof User[]  @relation("UserFriends") 
-  friendrequest  Request[]
+  contactof User[]  @relation("UserFriends")
+  //the person sending the contact request
+  requestfrom   Request [] @relation("requestsender")
+  // the person receiving the contact request
+  requestto  Request[]  @relation("requestreceiver")
   outgoingmessage   Message[]  @relation("sender")
   incomingmessage   Message[]  @relation("receiver")
 }
 
-// model Contact {
-//   id    Int      @id @default(autoincrement())
-//   //this references the USER, not the person the user is becoming friends with.....
-//   //references the user
-//   user  User @relation("contactConnect", fields: [userId], references: [id])
-//   userId Int
-//   //the user's contact
-//   //OR JUST STORE THEIR NAME AND STUFF HERE
-//   contact  User @relation("contactConnect", fields: [contactId], references: [id])
-//   contactId Int
-
-
-// }
-
 model Request {
   id    Int      @id @default(autoincrement())
   //the user who sent the friend request
-  from   User @relation(fields: [fromId], references: [id])
-  fromId Int
+  requestfrom   User @relation("requestsender",fields: [requestfromId], references: [id])
+  requestfromId Int
+  //the user receiving the request
+  requestto User @relation("requestreceiver",fields: [requesttoId], references: [id] )
+  requesttoId Int
 }
 
 model Message {

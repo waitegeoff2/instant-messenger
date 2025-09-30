@@ -1,15 +1,33 @@
 const db = require('../db/contactQueries')
 
+async function sendRequest(req, res, next) {
+    try {
+        //should give userId
+        console.trace(req.user.id)
+        const user1Id = req.user.id;
+        const user2email = req.body.email; //??????
+        // //find user 2's id given their email
+        const user2Id = await db.findUserByEmail(user2email)
+        
+        //update both TOREQUEST AND FROMREQUEST
+
+        res.json('Friend request sent.')
+    } catch (error) {
+        next(error)
+    } 
+}
+
 async function addContact(req, res, next) {
    try {
         //should give userId
-        console.trace(req.user)
-        // const user1Id = req.session.passport.user;
-        // const user2email = req.body.email; //??????
+        console.trace(req.user.id)
+        const user1Id = req.user.id;
+        const user2email = req.body.email; //??????
         // //find user 2's id given their email
-        // const user2Id = await db.findUserByEmail(user2email)
-        // await db.addContact(user1Id, user2Id)
-        // res.json('Friend added.')
+        const user2Id = await db.findUserByEmail(user2email)
+        console.trace(user1Id, user2Id)
+        await db.addContact(user1Id, user2Id)
+        res.json('Friend added.')
     } catch (error) {
         next(error)
     } 
@@ -17,4 +35,5 @@ async function addContact(req, res, next) {
 
 module.exports = {
     addContact,
+    sendRequest
 }

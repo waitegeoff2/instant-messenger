@@ -1,6 +1,8 @@
 const { Router } = require("express");
 const chatRoomRouter = Router();
 const chatRoomController = require('../controllers/chatRoomController')
+const passport = require("passport");
+require('../config/passport');
 
 //routes populate chat room and send/receive messages
 
@@ -8,9 +10,7 @@ const chatRoomController = require('../controllers/chatRoomController')
 
 //ADD THESE ROUTES****
 //open chat room, get a list of your friends to populate the main page
-//NEXT STEPS: seed db for two friends, see if you can pull them up using session cookies (with req into the chatroomcontroller)
-//TEST THIS TO TEST SESSION (pull id from session variable and get friends)
-    chatRoomRouter.get('/', chatRoomController.getContacts)
+    chatRoomRouter.get('/', passport.authenticate('jwt', { session: false }), chatRoomController.getContacts)
 
 //SENDING MESSAGES
 
