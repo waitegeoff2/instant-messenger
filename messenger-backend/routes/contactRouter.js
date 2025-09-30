@@ -1,6 +1,8 @@
 const { Router } = require("express");
 const contactRouter = Router();
 const contactController = require('../controllers/contactController')
+const passport = require("passport");
+require('../config/passport');
 
 //ADDING/DELETING FRIENDS
 
@@ -8,6 +10,6 @@ const contactController = require('../controllers/contactController')
     //chatRoomRouter.post('/:contactId')
 
 //if friend request is accepted, add friend. try this with jwt tokens
-contactRouter.post('/addfriend', contactController.addContact)
+contactRouter.post('/addfriend', passport.authenticate('jwt', { session: false }), contactController.addContact)
 
 module.exports = contactRouter;
