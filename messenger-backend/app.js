@@ -14,12 +14,7 @@ const cors = require('cors');
 app.use(express.urlencoded({ extended: true }));
 
 //LOOK AT THE EXPRESS CORS MIDDLEWARE NEXT TIME (https://expressjs.com/en/resources/middleware/cors.html#enabling-cors-pre-flight)
-app.use(cors({
-  origin: 'http://localhost:5173', // process.env.FRONTEND_URL,
-  credentials: true
-}));
-
-console.log(process.env.FRONTEND_URL)
+app.use(cors())
 
 app.use(express.json())
 
@@ -27,28 +22,6 @@ app.use(express.json())
 const assetsPath = path.join(__dirname, "public");
 app.use(express.static(assetsPath));
 
-//store sessions using prisma
-//store sessions using prisma
-app.use(
-  session({
-     cookie: {
-     sameSite: 'none',
-     maxAge: 7 * 24 * 60 * 60 * 1000 // ms
-    },
-    secret: process.env.SESSION_SECRET,
-    resave: true,
-    saveUninitialized: true,
-    store: new PrismaSessionStore(
-      prisma,
-      {
-        checkPeriod: 2 * 60 * 1000,  //ms
-        dbRecordIdIsSessionId: true,
-        dbRecordIdFunction: undefined,
-      }
-    )
-  })
-);
-app.use(passport.session());
 app.use(express.urlencoded({ extended: false }));
 
 //CURRENTUSER middleware: to allow access to currentUser in views to render the current user without having to pass it in

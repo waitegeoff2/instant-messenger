@@ -2,29 +2,22 @@ const { Router } = require("express");
 const loginRouter = Router();
 const passport = require("passport");
 const loginController = require('../controllers/loginController')
+const jwt = require('jsonwebtoken')
+const jwtSecret = process.env.JWT_SECRET; // Use a strong, environment variable for production
 
 //add user
 loginRouter.post('/newuser', loginController.addUser)
 
-//log in
+//log in CHANGE TO JWT*****
 loginRouter.post(
-      "/login", function(req, res, next) {
-    passport.authenticate('local', function(error, user, info) {
-        if (error) {
-            return next(error); // Handle server errors
-        }
-        if (!user) {
-            // Authentication failed
-            return res.status(401).json(false);
-        }
-        req.logIn(user, function(err) {
-            if (err) {
-                return next(err); // Handle session login errors
-            }
-            // Authentication successful and session established
-            return res.json({ message: 'Login successful', user: user });
-        });
-    })(req, res, next);
+      "/login",
+  passport.authenticate("local", { session: false, failWithError: true }), (req, res) => {
+    console.log(req.user)
+    const payload = { id: req.user.id };
+    const token = jwt.sign(payload, jwtSecret, { expiresIn: '1d' });
+    console.log(token)
+    return res.status(200).json({ message: 'Login successful', token: token });
+    // If authentication succeeds, generate token
 });
 
 
@@ -34,8 +27,7 @@ loginRouter.get("/logout", (req, res, next) => {
     if (err) {
       return next(err);
     }
-    // res.redirect("/");
-    res.json({ message: 'logged out' });
+    return res.status(200).json({ message: 'Logout successful' });
   });
 });
 
