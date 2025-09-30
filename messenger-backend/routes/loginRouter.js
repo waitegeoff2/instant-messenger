@@ -23,6 +23,7 @@ loginRouter.post(
 
 //log out (passport adds a logout function to the req object)
 loginRouter.get("/logout", (req, res, next) => {
+  //WRONG LOGOUT FUNCTION (probably just remove token)
   req.logout((err) => {
     if (err) {
       return next(err);

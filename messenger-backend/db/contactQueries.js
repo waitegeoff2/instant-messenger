@@ -12,9 +12,22 @@ async function findUserByEmail(userEmail) {
         })
             
             return user2Id.id;
-        } catch (error) {
-            console.error("Couldn't find user:", error);
-        }
+    } catch (error) {
+        console.error("Couldn't find user:", error);
+    }
+}
+
+async function sendRequest(senderId, receiverId) {
+    try {
+        await prisma.request.create({
+            data: {
+                requestfromId: senderId,
+                requesttoId: receiverId,
+            }
+        }) 
+    } catch (error) {
+        console.error("Couldn't find user:", error);
+    }
 }
 
 async function addContact(user1Id, user2Id) {
@@ -57,4 +70,5 @@ async function addContact(user1Id, user2Id) {
 module.exports = {
     addContact,
     findUserByEmail,
+    sendRequest,
 }

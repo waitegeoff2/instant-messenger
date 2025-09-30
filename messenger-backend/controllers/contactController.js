@@ -4,12 +4,13 @@ async function sendRequest(req, res, next) {
     try {
         //should give userId
         console.trace(req.user.id)
-        const user1Id = req.user.id;
-        const user2email = req.body.email; //??????
+        const senderId = req.user.id;
+        const user2email = req.body.contactEmail; //??????
         // //find user 2's id given their email
-        const user2Id = await db.findUserByEmail(user2email)
+        const receiverId = await db.findUserByEmail(user2email)
         
         //update both TOREQUEST AND FROMREQUEST
+        await db.sendRequest(senderId, receiverId)
 
         res.json('Friend request sent.')
     } catch (error) {
