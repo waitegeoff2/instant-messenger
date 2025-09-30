@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export default function LoginForm({ setAuthenticated }) {
     //handle submit (make post request to api, get JWT token back)
-    const{ setTriggerJwt } = useOutletContext();
+    //const{ setTriggerJwt } = useOutletContext();
     const [username, setUserName] = useState('');
     const [password, setPassword] = useState('');
     const [errMessage, setErrMessage] = useState(null);
@@ -40,7 +40,6 @@ export default function LoginForm({ setAuthenticated }) {
     }
 
     async function handleLogOut() {
-
         fetch(`${apiUrl}/access/logout`, { 
             method: 'GET',
             headers: {

@@ -1,4 +1,5 @@
 import './NavBar.css'
+import { Link } from 'react-router-dom'
 
 export default function NavBar() {
     // PROPS: {user, setUser, setTriggerJwt}
@@ -33,7 +34,7 @@ export default function NavBar() {
                         {/* put links if needed */}
                     </div>
                     <div className="main-title">
-                        <h2>GSN</h2>
+                       <Link to='/'> <h2>GSN</h2> </Link>
                     </div>
                     <div className="rightLinks">
                         <div>add logout</div>

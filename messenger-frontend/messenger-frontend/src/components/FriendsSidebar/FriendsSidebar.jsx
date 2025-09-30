@@ -1,58 +1,112 @@
 import { useState } from "react";
+import './FriendsSidebar.css'
+import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 
 export default function FriendsSidebar({ friends }) {
     const [email, setEmail] = useState('');
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [contactEmail, setContactEmail] = useState('');
+    const apiUrl = import.meta.env.VITE_API_LINK;
+
     //accept friends prop
     //ADD FRIEND MODAL
 
-    //new contact (eventually this will be triggered by person accepting it)
-    function addContact(e) {
-        e.preventDefault()
+    //useeffect to pull up friends
+    async function openConvo() {
+        console.log('opened')
+    }
 
-        //if validation form returns true, continue with submission
-        fetch(`http://localhost:3000/contact/addfriend`, { 
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }), 
-        })
-        .then((response) => {
-            return response.json();
-        })
-        .then((response) => { 
-            console.log(response)
-            
-            // navigate('/');
-        })
-        .catch((err) => {
-            console.log(err);
-        });
+    //new contact (eventually this will be triggered by person accepting it)
+    async function addContact(e) {
+        e.preventDefault()
+        const token = localStorage.getItem('jwtToken');
+        console.log(token)
+        try {
+            //if validation form returns true, continue with submission
+            await fetch(`${apiUrl}/contact/addfriend`, { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ email }), 
+            })
+            .then((response) => {
+                return response.json();
+            })
+            .then((response) => { 
+                console.log(response)
+                
+                // navigate('/');
+            })
+        } catch(error) {
+            console.log(error)
+        }
+    }
+
+    //functions for contact request modal
+
+    function openModal() {
+        setIsModalOpen(true)
+    }
+
+    const closeModal = () => setIsModalOpen(false);
+
+    async function handleRequest(e){
+        e.preventDefault();
+        try {
+            await fetch(`${apiUrl}/contact/request`, {
+                method: 'POST',
+                headers: {
+                'Content-Type': 'application/json',
+                // Add any other necessary headers, e.g., Authorization tokens
+                },
+                body: JSON.stringify({ contactEmail }),
+            })
+            .then((response) => {
+                return response.json();
+            })
+            .then((response) => {   
+                console.log(response)
+            })
+        } catch(error) {
+            console.log(error)
+        }
     }
 
     return (
         <>
         {/* add user by email */}
-        <form className="create-form" onSubmit={addContact}>
-                <div >
-                    <label htmlFor="request">Contact Email:</label>
-                    <input
-                    className="request"
-                    type="email"
-                    id="request"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    />
-                </div>
-                <button type="submit">Send Contact Request</button>
-            </form>
+        <button onClick={openModal}>Add a New Contact</button>
         <div className="friends-list">
-            {/* {
-                friends.map(friends)
-            } */}
+            <h2>Your friends</h2>
+            { friends.map((friend,index) =>(
+                <div onClick={openConvo} key={friend.id} className="sidebar-friend-item">
+                    <div className="sidebar-pic">Profile pic</div>
+                    <div className="sidebar-name">{friend.name}</div>
+                </div>
+            ))}
         </div>
+        <ContactRequestModal isOpen={isModalOpen} onClose={closeModal}>
+            <div className="contact-request-section">
+                <h2>Add a New Contact</h2>
+                <form className="request-form" onSubmit={handleRequest}>
+                    <div className="high-score-input">
+                        <label htmlFor="name">Contact email:</label>
+                        <input 
+                            type="text"
+                            id='contactEmail' 
+                            name='contactEmail'
+                            placeholder="aaa@aaa.com"
+                            value={contactEmail}
+                            onChange={(e) => setContactEmail(e.target.value)}
+                            required
+                        />
+                     </div>
+                    <button type="submit">Send request</button>
+                </form>
+            </div>
+        </ContactRequestModal>
         </>
     )
 }

@@ -1,0 +1,6 @@
+.sidebar-friend-item {
+    display: flex;
+    border: 1px solid black;
+    gap: 3px;
+    width: 20%;
+}
