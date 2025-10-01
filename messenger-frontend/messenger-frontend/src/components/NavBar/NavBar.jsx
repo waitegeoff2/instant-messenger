@@ -29,27 +29,9 @@ export default function NavBar({ authenticated, setAuthenticated }) {
     // }
 
     async function handleLogOut() {
-        //DO I EVEN NEED TO FETCH ANYTHING HERE??? OR JUST REMOVE TOKEN??
-        await fetch(`${apiUrl}/access/logout`, { 
-            method: 'GET',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            })
-            .then((response) => {
-                return response.json();
-                
-            })
-            .then((response) => {   
-                console.log(response)
-                localStorage.removeItem("jwtToken")
-                setAuthenticated(false)
-                //setTriggerJwt('logged out')
-                //setUser(null)
-            })
-            .catch((err) => {
-                console.log(err);
-            });
+        localStorage.removeItem("jwtToken")
+        setAuthenticated(false)
+        console.log('Logged out. Token removed.')
     }
 
     return (
