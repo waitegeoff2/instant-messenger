@@ -3,8 +3,19 @@
     border: 1px solid black;
     gap: 3px;
     width: 20%;
+    /* this defines the transition to the background color when the below actions happen */
+    transition: background-color 0.25s;
 }
 
+.sidebar-friend-item:hover {
+    background-color: rgb(212, 212, 212);
+}
+
+.sidebar-friend-item:active {
+    background-color: grey;
+}
+
+/* when sidebar item is clicked */
 .selected-item {
-    /* style to make this selected */
+    background-color: rgb(212, 212, 212);
 }

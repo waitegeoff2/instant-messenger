@@ -25,8 +25,10 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     }
 
     //new contact (eventually this will be triggered by person accepting it)
-    async function addContact(e) {
-        e.preventDefault()
+    async function addContact(userId) {
+
+        console.log(userId)
+        //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
         const token = localStorage.getItem('jwtToken');
         console.log(token)
         try {
@@ -37,7 +39,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
-            body: JSON.stringify({ email }), 
+            body: JSON.stringify({ XXXXXXXX }), 
             })
             .then((response) => {
                 return response.json();
@@ -93,12 +95,12 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
             { friends.map((friend,index) =>(
                 <div className="friends-sidebar">
                 { (selectedItem==friend.id) ? 
-                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="selected-item" className="sidebar-friend-item">
+                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="selected-item sidebar-friend-item">
                         <div className="sidebar-pic">Profile pic</div>
                         <div className="sidebar-name">{friend.name}</div>
                     </div>
                     :
-                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="selected-item" className="sidebar-friend-item">
+                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="sidebar-friend-item">
                         <div className="sidebar-pic">Profile pic</div>
                         <div className="sidebar-name">{friend.name}</div>
                     </div>
@@ -112,7 +114,9 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
             { incomingRequests.map((request, index) =>(
                 <div key={request.id} className="request-item">
                     <div className="sidebar-name">{request.requestfrom.name}</div>
-                    <button>Accept</button>
+                    {/* ONCLICK: accept the request from  */}
+                    <button onClick={() => addContact(request.requestfrom.id)}>Accept</button>
+                    {/* ONCLICK: Delete request */}
                     <button>Deny</button>
                 </div>
             ))}

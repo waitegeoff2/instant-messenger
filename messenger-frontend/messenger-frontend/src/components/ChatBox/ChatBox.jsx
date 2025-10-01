@@ -7,10 +7,12 @@
 export default function ChatBox() {
 
     return (
-        <div className="chat-box">
+        <div className="chat-box"> 
+        {/* LOADING OR */}
             <div className="message-box">
                 {/* BOX THAT DISPLAYS MESSAGES */}
             </div>
+        {/* /LOADING */}
             <div className="message-inputs">
                 {/* ADD FORM TO SEND MESSAGES */}
             </div>
