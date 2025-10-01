@@ -1,7 +1,7 @@
 const prisma = require('./prisma');
 
 async function getContacts(userId) {
-     try {
+    try {
         const contacts = await prisma.user.findUnique({
             where: {
                 id: userId,
@@ -13,10 +13,61 @@ async function getContacts(userId) {
         })
         return contacts;
     } catch(error) {
-        console.error("Couldn't find blog posts: ", error);
+        console.error("Couldn't find friends: ", error);
+    }
+}
+
+//get friend requests upon loading of page
+async function getRequests(userId) {
+    try {
+        const sentRequests = await prisma.request.findMany({
+            where: {
+                requestfromId: userId,
+            },
+            include: {
+                requestto: true,
+            }
+        })
+
+        const receivedRequests = await prisma.request.findMany({
+            where: {
+                    requesttoId: userId,
+            },
+            include: {
+                requestfrom: true,
+            }
+        })
+        return { sentRequests, receivedRequests }
+
+    } catch(error) {
+        console.error("Couldn't find contact requests: ", error);
+    }
+
+    try {
+        const sentRequests = await prisma.request.findMany({
+            where: {
+                OR: [
+                {
+                    requestfromId: userId,
+                },
+                {
+                    requesttoId: userId,
+                },
+                // Add more conditions as needed
+                ],
+            },
+            include: {
+                requestfrom: true,
+                requestto: true,
+            }
+        })
+        return sentRequests;
+    } catch(error) {
+        console.error("Couldn't find contact requests: ", error);
     }
 }
 
 module.exports = {
     getContacts, 
+    getRequests,
 }

@@ -22,14 +22,12 @@ loginRouter.post(
 
 
 //log out (passport adds a logout function to the req object)
-loginRouter.get("/logout", (req, res, next) => {
-  //WRONG LOGOUT FUNCTION (probably just remove token)
-  req.logout((err) => {
-    if (err) {
-      return next(err);
-    }
-    return res.status(200).json({ message: 'Logout successful' });
-  });
-});
+//PRETTY SURE DON'T NEED THIS
+// loginRouter.get("/logout", (req, res, next) => {
+//   //WRONG LOGOUT FUNCTION (probably just remove token)
+//   
+//     return res.status(200).json({ message: 'Logout successful' });
+//   });
+// });
 
 module.exports = loginRouter;

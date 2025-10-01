@@ -4,16 +4,21 @@ async function getContacts(req, res, next) {
     try {
         //should give userId
         const userId = req.user.id;
-        console.log(userId)
-        const friends = await db.getContacts(userId)
-        res.json(friends)
+        const contacts = await db.getContacts(userId)
+        const requests = await db.getRequests(userId)
+        res.json({ contacts: contacts, requests: requests })
     } catch (error) {
         next(error)
     }
+}
+
+async function getContactMessages(req, res, next) {
+    //get messages btwn two users AND details about that friend
 }
 
 //
 
 module.exports = {
     getContacts,
+    getContactMessages
 }
