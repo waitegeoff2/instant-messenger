@@ -10,6 +10,8 @@ import { useOutletContext } from 'react-router-dom'
 export default function ChatRoom() {
  //load friends once you start page and put here, use to populate sidebar
   const [friends, setFriends] = useState([])
+  const [sentRequests, setSentRequests] = useState([])
+  const [incomingRequests, setIncomingRequests] = useState([])
   const { authenticated, setAuthenticated } = useOutletContext()
   const [error, setError] = useState()
   const apiUrl = import.meta.env.VITE_API_LINK;
@@ -30,11 +32,11 @@ export default function ChatRoom() {
         return response.json();
         })
         .then((response) => {
-            console.log(response.contacts)
-            //GET FRIEND REQUESTS ON INITIAL LOAD (SEPARATE USEEFFECT???)
-            setFriends(response.contacts)
+            console.log(response)
+            setFriends(response.contacts.contacts)
+            setIncomingRequests(response.requests.receivedRequests)
+            setSentRequests(response.requests.sentRequests)
             setAuthenticated(true)
-            //set friends as an array of person's friends (names)
         })
         .catch((error) => setError(error))
     }, [authenticated]);
@@ -43,7 +45,7 @@ export default function ChatRoom() {
     <>
     { authenticated ? (
       <>
-      <FriendsSidebar friends={friends} />
+      <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} />
       <ChatBox />
       </>
     ) : (

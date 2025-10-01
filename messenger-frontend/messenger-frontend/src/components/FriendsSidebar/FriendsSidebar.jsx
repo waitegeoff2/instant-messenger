@@ -2,7 +2,7 @@ import { useState } from "react";
 import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 
-export default function FriendsSidebar({ friends }) {
+export default function FriendsSidebar({ friends, sentRequests, incomingRequests }) {
     const [email, setEmail] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [contactEmail, setContactEmail] = useState('');
@@ -86,6 +86,25 @@ export default function FriendsSidebar({ friends }) {
                 <div onClick={openConvo} key={friend.id} className="sidebar-friend-item">
                     <div className="sidebar-pic">Profile pic</div>
                     <div className="sidebar-name">{friend.name}</div>
+                </div>
+            ))}
+        </div>
+        {/* move these to drop downs */}
+        <div className="incoming-requests">
+            <h2>Your incoming contact requests:</h2>
+            { incomingRequests.map((request, index) =>(
+                <div key={request.id} className="request-item">
+                    <div className="sidebar-name">{request.requestfrom.name}</div>
+                    <button>Accept</button>
+                    <button>Deny</button>
+                </div>
+            ))}
+        </div>
+        <div className="pending-requests">
+            <h2>Your outgoing contact requests:</h2>
+            { sentRequests.map((request, index) =>(
+                <div onClick={openConvo} key={request.id} className="request-item">
+                    <div className="sidebar-name">{request.requestto.name}</div>
                 </div>
             ))}
         </div>

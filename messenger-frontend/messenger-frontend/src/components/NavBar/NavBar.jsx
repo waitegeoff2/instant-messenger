@@ -6,28 +6,6 @@ export default function NavBar({ authenticated, setAuthenticated }) {
 
     // PROPS: {user, setUser, setTriggerJwt}
 
-    // async function handleLogOut() {
-    //     fetch(`${apiUrl}/access/logout`, { 
-    //         method: 'GET',
-    //         headers: {
-    //           'Content-Type': 'application/json',
-    //         },
-    //         })
-    //         .then((response) => {
-    //             return response.json();
-                
-    //         })
-    //         .then((response) => {   
-    //             console.log(response)
-    //             localStorage.removeItem("jwtToken")
-    //             //setTriggerJwt('logged out')
-    //             //setUser(null)
-    //         })
-    //         .catch((err) => {
-    //             console.log(err);
-    //         });
-    // }
-
     async function handleLogOut() {
         localStorage.removeItem("jwtToken")
         setAuthenticated(false)
@@ -45,7 +23,6 @@ export default function NavBar({ authenticated, setAuthenticated }) {
                        <Link to='/'> <h2>GSN</h2> </Link>
                     </div>
                     <div className="rightLinks">
-                        <div>add logout</div>
                         { authenticated && <button className='logOutBtn' onClick={handleLogOut}>Log Out</button> }
                         {/* ADD DYNAMIC LOGIC FOR LOGIN/OUT */}
                         {/* {user ? ( <button className='logOutBtn' onClick={handleLogOut}>Log Out</button> ) : ( <Link to ="login">Login</Link> ) } */}
