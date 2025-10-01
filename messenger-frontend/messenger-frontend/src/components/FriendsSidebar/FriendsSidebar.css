@@ -4,3 +4,7 @@
     gap: 3px;
     width: 20%;
 }
+
+.selected-item {
+    /* style to make this selected */
+}

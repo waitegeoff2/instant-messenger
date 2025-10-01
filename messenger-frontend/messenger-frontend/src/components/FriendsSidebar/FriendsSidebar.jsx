@@ -6,14 +6,22 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     const [email, setEmail] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [contactEmail, setContactEmail] = useState('');
+    //for setting the current convo and making visible
     const apiUrl = import.meta.env.VITE_API_LINK;
+
+    //for styling sidebar items
+    const [selectedItem, setSelectedItem] = useState(null)
 
     //accept friends prop
     //ADD FRIEND MODAL
 
     //useeffect to pull up friends
-    async function openConvo() {
-        console.log('opened')
+    async function openConvo(userId) {
+        setSelectedItem(userId)
+        console.log('user id: ' + userId)
+        //pull up messages between this user and the userId
+        //await fetch (messages)
+
     }
 
     //new contact (eventually this will be triggered by person accepting it)
@@ -83,9 +91,18 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         <div className="friends-list">
             <h2>Your friends</h2>
             { friends.map((friend,index) =>(
-                <div onClick={openConvo} key={friend.id} className="sidebar-friend-item">
-                    <div className="sidebar-pic">Profile pic</div>
-                    <div className="sidebar-name">{friend.name}</div>
+                <div className="friends-sidebar">
+                { (selectedItem==friend.id) ? 
+                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="selected-item" className="sidebar-friend-item">
+                        <div className="sidebar-pic">Profile pic</div>
+                        <div className="sidebar-name">{friend.name}</div>
+                    </div>
+                    :
+                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="selected-item" className="sidebar-friend-item">
+                        <div className="sidebar-pic">Profile pic</div>
+                        <div className="sidebar-name">{friend.name}</div>
+                    </div>
+                }
                 </div>
             ))}
         </div>

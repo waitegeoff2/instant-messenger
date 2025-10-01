@@ -12,6 +12,9 @@ export default function ChatRoom() {
   const [friends, setFriends] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [incomingRequests, setIncomingRequests] = useState([])
+  const [currentConvo, setCurrentConvo] = useState()
+  //these get pulled up when clicking on a convo. Current messages displayed on screen
+  const [messages, setMessages] = useState([])
   const { authenticated, setAuthenticated } = useOutletContext()
   const [error, setError] = useState()
   const apiUrl = import.meta.env.VITE_API_LINK;
@@ -46,7 +49,7 @@ export default function ChatRoom() {
     { authenticated ? (
       <>
       <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} />
-      <ChatBox />
+      <ChatBox  />
       </>
     ) : (
       <LoginForm setAuthenticated={setAuthenticated} />
