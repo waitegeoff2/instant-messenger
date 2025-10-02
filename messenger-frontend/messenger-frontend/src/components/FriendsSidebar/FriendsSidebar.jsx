@@ -2,7 +2,7 @@ import { useState } from "react";
 import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 
-export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo }) {
+export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
     const [email, setEmail] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [contactEmail, setContactEmail] = useState('');
@@ -16,13 +16,33 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     //ADD FRIEND MODAL
 
     //useeffect to pull up friends
-    async function openConvo(userId) {
-        setSelectedItem(userId)
+    async function openConvo(contactId) {
+        const token = localStorage.getItem('jwtToken');
+        //for styling
+        setSelectedItem(contactId)
         //set currentconvo to the user you are going to send messages to
-        setCurrentConvo(userId)
-        console.log('user id: ' + userId)
-        //pull up messages between this user and the userId
-        //await fetch (messages)
+        setCurrentConvo(contactId)
+        //pull up messages between this user and the userId. AND details about that friend
+        try {
+            await fetch(`${apiUrl}/contact/addfriend`, { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ XXXXXXXX }), 
+            })
+            .then((response) => {
+                return response.json();
+            })
+            .then((response) => { 
+                console.log(response)
+                
+                // navigate('/');
+            })
+        } catch(error) {
+            console.log(error)
+        }
 
     }
 

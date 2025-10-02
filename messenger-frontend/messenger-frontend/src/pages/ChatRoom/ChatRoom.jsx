@@ -8,17 +8,43 @@ import ChatBox from '../../components/ChatBox/ChatBox'
 import { useOutletContext } from 'react-router-dom'
 
 export default function ChatRoom() {
- //load friends once you start page and put here, use to populate sidebar
+  const { authenticated, setAuthenticated } = useOutletContext()
+  const apiUrl = import.meta.env.VITE_API_LINK;
+  //load friends once you start page and put here, use to populate sidebar
+  const [currentUserDetails, setCurrentUserDetails] = useState()
   const [friends, setFriends] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [incomingRequests, setIncomingRequests] = useState([])
-  //this is the user you selected
-  const [currentConvo, setCurrentConvo] = useState()
-  //these get pulled up when clicking on a convo. Current messages displayed on screen
-  const [messages, setMessages] = useState([])
-  const { authenticated, setAuthenticated } = useOutletContext()
+  //details about the current chat you've selected
+    //chad id
+    const [currentConvo, setCurrentConvo] = useState()
+    //message history between you both
+    const [messages, setMessages] = useState([])
+    //details about that contact
+    const [selectedFriend, setSelectedFriend] = useState()
   const [error, setError] = useState()
-  const apiUrl = import.meta.env.VITE_API_LINK;
+
+    useEffect(() => {
+        const token = localStorage.getItem('jwtToken');
+        fetch(`${apiUrl}/chat/user`, { 
+                method: 'GET',
+                headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },     
+        })
+        .then((response) => {
+        if (response.status >= 400) {
+            throw new Error("server error");
+        }
+        return response.json();
+        })
+        .then((response) => {
+            console.log(response)
+            setCurrentUserDetails(response)
+        })
+        .catch((error) => setError(error))
+    }, [authenticated]);
 
   useEffect(() => {
         const token = localStorage.getItem('jwtToken');
@@ -49,8 +75,8 @@ export default function ChatRoom() {
     <>
     { authenticated ? (
       <>
-      <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} />
-      <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} />
+      <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} setMessages={setMessages} setSelectedFriend={setSelectedFriend} />
+      <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} currentUserDetails={currentUserDetails} messages={messages} selectedFriend={selectedFriend} />
       </>
     ) : (
       <LoginForm setAuthenticated={setAuthenticated} />

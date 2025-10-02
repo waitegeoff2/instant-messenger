@@ -7,7 +7,7 @@ import './ChatBox.css'
 //pulls up incoming/outgoing messages, puts in an array, order chronologically, display
 //add to on send
 
-export default function ChatBox({ currentConvo, setCurrentConvo }) {
+export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDetails, messages, selectedFriend }) {
     const [messageContent, setMessageContent] = useState('')
     const apiUrl = import.meta.env.VITE_API_LINK;
 
@@ -41,7 +41,9 @@ export default function ChatBox({ currentConvo, setCurrentConvo }) {
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
+            <h2>{currentUserDetails.name}'s chat</h2>
             <div className="message-box">
+
                 {/* BOX THAT DISPLAYS MESSAGES */}
             </div>
         {/* /LOADING */}

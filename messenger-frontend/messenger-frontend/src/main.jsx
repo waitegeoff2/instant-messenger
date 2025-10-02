@@ -6,6 +6,7 @@ import './index.css'
 import App from './App.jsx'
 import ChatRoom from './pages/ChatRoom/ChatRoom.jsx'
 import Register from './pages/Register/Register.jsx'
+import ProfileEditor from './pages/ProfileEditor/ProfileEditor.jsx'
 
 const router = createBrowserRouter([
   {
@@ -15,6 +16,7 @@ const router = createBrowserRouter([
       { index: true, element: <Navigate to="/chatroom" replace /> },
       { path: '/chatroom', element: <ChatRoom /> },
       { path: '/register', element: <Register /> },
+      { path: '/profile', element: <ProfileEditor /> },
     ],
   },
   // {
