@@ -1,5 +1,18 @@
 const prisma = require('./prisma');
 
+async function getUserDetails(userId) {
+    try {
+        const userDetails = await prisma.user.findUnique({
+            where: {
+                id: userId,
+            },
+        })
+        return userDetails;
+    } catch(error) {
+        console.error("Couldn't find friends: ", error);
+    }
+}
+
 async function getContacts(userId) {
     try {
         const contacts = await prisma.user.findUnique({
@@ -67,6 +80,47 @@ async function getRequests(userId) {
     }
 }
 
+async function getContactMessages(user1Id, user2Id) {
+    try {
+        const friendDetails = await prisma.user.findUnique({
+            where: {
+                id: user2Id,
+            }
+        })
+        
+        const receivedMessages = await prisma.message.findMany({
+            where: {
+                AND: [
+                    {
+                        senderId: user2Id,
+                    },
+                    {
+                        receiverId: user1Id, 
+                    },
+                ],
+            }
+        })
+
+        const sentMessages = await prisma.message.findMany({
+            where: {
+                AND: [
+                    {
+                        senderId: user1Id,
+                    },
+                    {
+                        receiverId: user2Id, 
+                    },
+                ],
+            }
+        })
+        return { friendDetails, receivedMessages, sentMessages }
+
+    } catch(error) {
+        console.error("Couldn't find contact requests: ", error);
+    }
+    //get details about the person you're sending the message to (for display)
+}
+
 async function sendMessage(user1Id, user2Id, messageContent) {
     try {
         await prisma.message.create({
@@ -82,7 +136,9 @@ async function sendMessage(user1Id, user2Id, messageContent) {
 }
 
 module.exports = {
+    getUserDetails,
     getContacts, 
     getRequests,
+    getContactMessages,
     sendMessage
 }

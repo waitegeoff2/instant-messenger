@@ -8,6 +8,8 @@ require('../config/passport');
 
 //LOADING PAGE
 
+    chatRoomRouter.get('/user', passport.authenticate('jwt', { session: false }), chatRoomController.getUserDetails)
+
 //ADD THESE ROUTES****
 //open chat room, get a list of your friends and friend requests to populate the main page
     chatRoomRouter.get('/', passport.authenticate('jwt', { session: false }), chatRoomController.getContacts)
