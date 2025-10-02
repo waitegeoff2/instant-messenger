@@ -12,6 +12,7 @@ export default function ChatRoom() {
   const [friends, setFriends] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [incomingRequests, setIncomingRequests] = useState([])
+  //this is the user you selected
   const [currentConvo, setCurrentConvo] = useState()
   //these get pulled up when clicking on a convo. Current messages displayed on screen
   const [messages, setMessages] = useState([])
@@ -48,8 +49,8 @@ export default function ChatRoom() {
     <>
     { authenticated ? (
       <>
-      <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} />
-      <ChatBox  />
+      <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} />
+      <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} />
       </>
     ) : (
       <LoginForm setAuthenticated={setAuthenticated} />

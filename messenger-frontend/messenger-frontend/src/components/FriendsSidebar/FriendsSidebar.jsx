@@ -2,7 +2,7 @@ import { useState } from "react";
 import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 
-export default function FriendsSidebar({ friends, sentRequests, incomingRequests }) {
+export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo }) {
     const [email, setEmail] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [contactEmail, setContactEmail] = useState('');
@@ -18,6 +18,8 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     //useeffect to pull up friends
     async function openConvo(userId) {
         setSelectedItem(userId)
+        //set currentconvo to the user you are going to send messages to
+        setCurrentConvo(userId)
         console.log('user id: ' + userId)
         //pull up messages between this user and the userId
         //await fetch (messages)
@@ -93,14 +95,14 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         <div className="friends-list">
             <h2>Your friends</h2>
             { friends.map((friend,index) =>(
-                <div className="friends-sidebar">
+                <div key={friend.id} className="friends-sidebar">
                 { (selectedItem==friend.id) ? 
-                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="selected-item sidebar-friend-item">
+                    <div onClick={() => openConvo(friend.id)} className="selected-item sidebar-friend-item">
                         <div className="sidebar-pic">Profile pic</div>
                         <div className="sidebar-name">{friend.name}</div>
                     </div>
                     :
-                    <div onClick={() => openConvo(friend.id)} key={friend.id} className="sidebar-friend-item">
+                    <div onClick={() => openConvo(friend.id)} className="sidebar-friend-item">
                         <div className="sidebar-pic">Profile pic</div>
                         <div className="sidebar-name">{friend.name}</div>
                     </div>
