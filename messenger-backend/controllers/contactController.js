@@ -19,6 +19,7 @@ async function sendRequest(req, res, next) {
 }
 
 async function addContact(req, res, next) {
+    //UPDATE: MAYBE DONT NEED EMAIL ROUTE
    try {
         //should give userId
         console.trace(req.user.id)

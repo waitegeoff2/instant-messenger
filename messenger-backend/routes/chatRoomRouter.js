@@ -19,7 +19,7 @@ require('../config/passport');
 //SENDING MESSAGES
 
 //on pressing "send" button in chat. Post a new message to the db using your id and friends id (in sender and receiver respectively)
-    // chatRoomRouter.post('/:contactId/new')
+    chatRoomRouter.post('/newmessage', passport.authenticate('jwt', { session: false }), chatRoomController.sendMessage)
 
 
 module.exports = chatRoomRouter;

@@ -67,7 +67,22 @@ async function getRequests(userId) {
     }
 }
 
+async function sendMessage(user1Id, user2Id, messageContent) {
+    try {
+        await prisma.message.create({
+            data: {
+              senderId: user1Id,
+              receiverId: user2Id,
+              content: messageContent,
+            }
+        })
+    } catch(error) {
+        console.error("Couldn't find contact requests: ", error);
+    }
+}
+
 module.exports = {
     getContacts, 
     getRequests,
+    sendMessage
 }
