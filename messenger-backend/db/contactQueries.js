@@ -45,7 +45,7 @@ async function addContact(user1Id, user2Id) {
             }
         })
     } catch(error) {
-        console.error("Couldn't find blog posts: ", error);
+        console.error("Couldn't add contact: ", error);
     }
 
     //connect user2 to user1 also
@@ -63,7 +63,25 @@ async function addContact(user1Id, user2Id) {
             }
         })
     } catch(error) {
-        console.error("Couldn't find blog posts: ", error);
+        console.error("Couldn't add contact: ", error);
+    }
+
+    //DELETE FROM EACH USER'S REQUESTS
+    try {
+        await prisma.request.delete({
+            // where: {
+            //     id: user2Id,
+            // },
+            // data: {
+            //     contacts: {
+            //         connect: {
+            //             id: user1Id,
+            //         }
+            //     }
+            // }
+        })
+    } catch(error) {
+        console.error("Couldn't add contact: ", error);
     }
 }
 

@@ -24,9 +24,10 @@ async function addContact(req, res, next) {
         //should give userId
         console.trace(req.user.id)
         const user1Id = req.user.id;
-        const user2email = req.body.email; //??????
-        // //find user 2's id given their email
-        const user2Id = await db.findUserByEmail(user2email)
+        const user2Id = req.body.userId;
+        // const user2email = req.body.email; //??????
+        // // //find user 2's id given their email
+        // const user2Id = await db.findUserByEmail(user2email)
         console.trace(user1Id, user2Id)
         await db.addContact(user1Id, user2Id)
         res.json('Friend added.')
