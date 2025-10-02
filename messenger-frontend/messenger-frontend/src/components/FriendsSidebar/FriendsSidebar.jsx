@@ -24,13 +24,12 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         setCurrentConvo(contactId)
         //pull up messages between this user and the userId. AND details about that friend
         try {
-            await fetch(`${apiUrl}/contact/addfriend`, { 
-            method: 'POST',
+            await fetch(`${apiUrl}/chat/messages/${contactId}`, { 
+            method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({ XXXXXXXX }), 
+            }, 
             })
             .then((response) => {
                 return response.json();

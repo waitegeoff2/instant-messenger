@@ -11,7 +11,7 @@ export default function ChatRoom() {
   const { authenticated, setAuthenticated } = useOutletContext()
   const apiUrl = import.meta.env.VITE_API_LINK;
   //load friends once you start page and put here, use to populate sidebar
-  const [currentUserDetails, setCurrentUserDetails] = useState()
+  const [currentUserDetails, setCurrentUserDetails] = useState('')
   const [friends, setFriends] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [incomingRequests, setIncomingRequests] = useState([])
