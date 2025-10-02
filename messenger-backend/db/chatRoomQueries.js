@@ -80,11 +80,44 @@ async function getRequests(userId) {
     }
 }
 
-async function getContactMessages(user1Id, user2Id) {
+async function getContactMessages(user1Id, contactId) {
+    console.trace(user1Id)
+    const user2Id = parseInt(contactId)
+    console.trace(user2Id)
     try {
         const friendDetails = await prisma.user.findUnique({
             where: {
                 id: user2Id,
+            }
+        })
+
+        const messageHistory = await prisma.message.findMany({
+            where: {
+                OR: [
+                {
+                    AND: [
+                    {
+                        senderId: user2Id,
+                    },
+                    {
+                        receiverId: user1Id, 
+                    },
+                ],
+                },
+                {
+                    AND: [
+                    {
+                        senderId: user1Id,
+                    },
+                    {
+                        receiverId: user2Id, 
+                    },
+                ],
+                },
+                ],
+            },
+            orderBy: {
+                sendTime: 'asc',
             }
         })
         
@@ -113,7 +146,7 @@ async function getContactMessages(user1Id, user2Id) {
                 ],
             }
         })
-        return { friendDetails, receivedMessages, sentMessages }
+        return { friendDetails, receivedMessages, sentMessages, messageHistory }
 
     } catch(error) {
         console.error("Couldn't find contact requests: ", error);
