@@ -35,20 +35,20 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                 return response.json();
             })
             .then((response) => { 
-                console.log(response)
-                
-                // navigate('/');
+                console.log(response.messagedetails.messageHistory)
+                console.log(response.messagedetails.friendDetails)
+                setSelectedFriend(response.messagedetails.friendDetails)
+                setMessages(response.messagedetails.messageHistory)
+                console.log('Chat selected.')
             })
         } catch(error) {
             console.log(error)
         }
-
     }
 
     //new contact (eventually this will be triggered by person accepting it)
-    async function addContact(userId) {
-
-        console.log(userId)
+    async function addContact(senderId, requestId) {
+        console.log(senderId)
         //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
         const token = localStorage.getItem('jwtToken');
         console.log(token)
@@ -60,14 +60,14 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
-            body: JSON.stringify({ XXXXXXXX }), 
+            body: JSON.stringify({ senderId, requestId }), 
             })
             .then((response) => {
                 return response.json();
             })
             .then((response) => { 
                 console.log(response)
-                
+                //TRIGGER A NEW RENDER
                 // navigate('/');
             })
         } catch(error) {
@@ -84,6 +84,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     const closeModal = () => setIsModalOpen(false);
 
     async function handleRequest(e){
+        //DOUBLE CHECK THIS IS IN RIGHT SPOT: closeModal()
         const token = localStorage.getItem('jwtToken');
         e.preventDefault();
         try {
@@ -107,6 +108,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         }
     }
 
+    console.log(incomingRequests)
     return (
         <>
         {/* add user by email */}
@@ -135,8 +137,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
             { incomingRequests.map((request, index) =>(
                 <div key={request.id} className="request-item">
                     <div className="sidebar-name">{request.requestfrom.name}</div>
-                    {/* ONCLICK: accept the request from  */}
-                    <button onClick={() => addContact(request.requestfrom.id)}>Accept</button>
+                    <button onClick={() => addContact(request.requestfrom.id, request.id)}>Accept</button>
                     {/* ONCLICK: Delete request */}
                     <button>Deny</button>
                 </div>

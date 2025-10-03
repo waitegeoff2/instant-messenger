@@ -31,7 +31,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
             .then((response) => { 
                 console.log(response)
                 setMessageContent('')
-                // navigate('/');
+                //TRIGGER A RERENDER
             })
         } catch(error) {
             console.log(error)
@@ -43,8 +43,11 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
         {/* LOADING OR */}
             <h2>{currentUserDetails.name}'s chat</h2>
             <div className="message-box">
-
-                {/* BOX THAT DISPLAYS MESSAGES */}
+                {/* MAP MESSAGES */}
+                    {/* DIV message list */}
+                        {/* if messageid==friendid (css class that flexes it to the end) */}
+                        {/* else (no css class and it just flexes to the front) */}
+                    {/* /DIV */}
             </div>
         {/* /LOADING */}
             <div className="message-inputs">

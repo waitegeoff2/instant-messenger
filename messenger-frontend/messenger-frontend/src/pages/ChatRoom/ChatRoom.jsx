@@ -26,28 +26,6 @@ export default function ChatRoom() {
 
     useEffect(() => {
         const token = localStorage.getItem('jwtToken');
-        fetch(`${apiUrl}/chat/user`, { 
-                method: 'GET',
-                headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },     
-        })
-        .then((response) => {
-        if (response.status >= 400) {
-            throw new Error("server error");
-        }
-        return response.json();
-        })
-        .then((response) => {
-            console.log(response)
-            setCurrentUserDetails(response)
-        })
-        .catch((error) => setError(error))
-    }, [authenticated]);
-
-  useEffect(() => {
-        const token = localStorage.getItem('jwtToken');
         fetch(`${apiUrl}/chat`, { 
                 method: 'GET',
                 headers: {
@@ -67,6 +45,28 @@ export default function ChatRoom() {
             setIncomingRequests(response.requests.receivedRequests)
             setSentRequests(response.requests.sentRequests)
             setAuthenticated(true)
+        })
+        .catch((error) => setError(error))
+    }, [authenticated]);
+
+    useEffect(() => {
+        const token = localStorage.getItem('jwtToken');
+        fetch(`${apiUrl}/chat/user`, { 
+                method: 'GET',
+                headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },     
+        })
+        .then((response) => {
+        if (response.status >= 400) {
+            throw new Error("server error");
+        }
+        return response.json();
+        })
+        .then((response) => {
+            console.log(response)
+            setCurrentUserDetails(response)
         })
         .catch((error) => setError(error))
     }, [authenticated]);
