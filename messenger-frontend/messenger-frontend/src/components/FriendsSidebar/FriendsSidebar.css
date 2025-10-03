@@ -1,10 +1,33 @@
+.friends-sidebar-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.friends-sidebar-list {
+    display: flex;
+    flex-direction: column;
+
+}
+
 .sidebar-friend-item {
     display: flex;
     border: 1px solid black;
     gap: 3px;
-    width: 20%;
+    width: 100%;
     /* this defines the transition to the background color when the below actions happen */
     transition: background-color 0.25s;
+}
+
+.message-in-box {
+ 
+}
+
+.your-message {
+    margin-left: 50%;
+}
+
+.message-content {
+    width: 350px;
 }
 
 .sidebar-friend-item:hover {

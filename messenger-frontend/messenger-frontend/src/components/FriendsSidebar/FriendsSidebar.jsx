@@ -2,6 +2,7 @@ import { useState } from "react";
 import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 import { Link } from 'react-router-dom'
+import DropDown from "../DropDown/DropDown";
 
 export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
     const [email, setEmail] = useState('');
@@ -10,11 +11,16 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     //for setting the current convo and making visible
     const apiUrl = import.meta.env.VITE_API_LINK;
 
+
     //for styling sidebar items
     const [selectedItem, setSelectedItem] = useState(null)
 
     //accept friends prop
     //ADD FRIEND MODAL
+
+    const handleDropDownSelect = (selectedValue) => {
+    console.log('Selected fruit:', selectedValue);
+  };
 
     //useeffect to pull up friends
     async function openConvo(contactId) {
@@ -112,46 +118,55 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     console.log(incomingRequests)
     return (
         <>
-        <Link to='/profile'> <h4>Update your profile</h4> </Link>
-        {/* add user by email */}
-        <button onClick={openModal}>Add a New Contact</button>
-        <div className="friends-list">
-            <h2>Your friends</h2>
-            { friends.map((friend,index) =>(
-                <div key={friend.id} className="friends-sidebar">
-                { (selectedItem==friend.id) ? 
-                    <div onClick={() => openConvo(friend.id)} className="selected-item sidebar-friend-item">
-                        <div className="sidebar-pic">Profile pic</div>
-                        <div className="sidebar-name">{friend.name}</div>
+        <DropDown 
+        incomingRequests={incomingRequests}
+        onSelect={handleDropDownSelect}
+        placeholder="Select"
+        />
+        <div className="friends-sidebar-body">
+            <Link to='/profile'> <h4>Update your profile</h4> </Link>
+            {/* add user by email */}
+            <button onClick={openModal}>Add a New Contact</button>
+            <div className="friends-list">
+                <h2>Conversations:</h2>
+                <div className="friends-sidebar-list">
+                    { friends.map((friend,index) =>(
+                        <div key={friend.id} className="friends-sidebar">
+                        { (selectedItem==friend.id) ? 
+                            <div onClick={() => openConvo(friend.id)} className="selected-item sidebar-friend-item">
+                                <div className="sidebar-pic">Profile pic</div>
+                                <div className="sidebar-name">{friend.name}</div>
+                            </div>
+                            :
+                            <div onClick={() => openConvo(friend.id)} className="sidebar-friend-item">
+                                <div className="sidebar-pic">Profile pic</div>
+                                <div className="sidebar-name">{friend.name}</div>
+                            </div>
+                        }
+                        </div>
+                    ))}
+                </div>
+            </div>
+            {/* move these to drop downs */}
+            <div className="incoming-requests">
+                <h2>Your incoming contact requests:</h2>
+                { incomingRequests.map((request, index) =>(
+                    <div key={request.id} className="request-item">
+                        <div className="sidebar-name">{request.requestfrom.name}</div>
+                        <button onClick={() => addContact(request.requestfrom.id, request.id)}>Accept</button>
+                        {/* ONCLICK: Delete request */}
+                        <button>Deny</button>
                     </div>
-                    :
-                    <div onClick={() => openConvo(friend.id)} className="sidebar-friend-item">
-                        <div className="sidebar-pic">Profile pic</div>
-                        <div className="sidebar-name">{friend.name}</div>
+                ))}
+            </div>
+            <div className="pending-requests">
+                <h2>Your outgoing contact requests:</h2>
+                { sentRequests.map((request, index) =>(
+                    <div onClick={openConvo} key={request.id} className="request-item">
+                        <div className="sidebar-name">{request.requestto.name}</div>
                     </div>
-                }
-                </div>
-            ))}
-        </div>
-        {/* move these to drop downs */}
-        <div className="incoming-requests">
-            <h2>Your incoming contact requests:</h2>
-            { incomingRequests.map((request, index) =>(
-                <div key={request.id} className="request-item">
-                    <div className="sidebar-name">{request.requestfrom.name}</div>
-                    <button onClick={() => addContact(request.requestfrom.id, request.id)}>Accept</button>
-                    {/* ONCLICK: Delete request */}
-                    <button>Deny</button>
-                </div>
-            ))}
-        </div>
-        <div className="pending-requests">
-            <h2>Your outgoing contact requests:</h2>
-            { sentRequests.map((request, index) =>(
-                <div onClick={openConvo} key={request.id} className="request-item">
-                    <div className="sidebar-name">{request.requestto.name}</div>
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
         <ContactRequestModal isOpen={isModalOpen} onClose={closeModal}>
             <div className="contact-request-section">

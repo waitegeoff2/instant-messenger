@@ -6,6 +6,7 @@ import LoginForm from '../../components/LoginForm/LoginForm'
 import FriendsSidebar from '../../components/FriendsSidebar/FriendsSidebar'
 import ChatBox from '../../components/ChatBox/ChatBox'
 import { useOutletContext } from 'react-router-dom'
+import './ChatRoom.css'
 
 export default function ChatRoom() {
   const { authenticated, setAuthenticated } = useOutletContext()
@@ -75,8 +76,10 @@ export default function ChatRoom() {
     <>
     { authenticated ? (
       <>
-      <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} setMessages={setMessages} setSelectedFriend={setSelectedFriend} />
-      <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} currentUserDetails={currentUserDetails} messages={messages} setMessages={setMessages} selectedFriend={selectedFriend} />
+      <div className="chat-page-body">
+        <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} setMessages={setMessages} setSelectedFriend={setSelectedFriend} />
+        <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} currentUserDetails={currentUserDetails} messages={messages} setMessages={setMessages} selectedFriend={selectedFriend} />
+      </div>
       </>
     ) : (
       <LoginForm setAuthenticated={setAuthenticated} />

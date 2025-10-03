@@ -39,7 +39,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
             })
             .then((response) => { 
                 console.log(response)
-                setMessages((prevMessages) => [...prevMessages, messageContent]);
+                setMessages((prevMessages) => [...prevMessages, { content: messageContent }]);
                 console.log(messageContent)
                 setMessageContent('')
             })
@@ -53,19 +53,18 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
-            <h2>{currentUserDetails.name}'s chat</h2>
             <div className="message-box">
                 { messages.map((message) => (
                     <div className="chat-item">
                     { (message.senderId==selectedFriend.id) ?
                         <div key={message.id} className="message-in-box friend-message">
                             <span className="message-context"><b>{selectedFriend.name} says:</b></span>
-                            <div>{message.content}</div>
+                            <div className="message-content">{message.content}</div>
                         </div>
                         :
                         <div key={message.id} className="message-in-box your-message">
                             <span className="message-context"><b>{currentUserDetails.name} says:</b></span>
-                            <div>{message.content}</div>
+                            <div className="message-content">{message.content}</div>
                         </div>
                     }
                     </div>
