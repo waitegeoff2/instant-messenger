@@ -1,15 +1,24 @@
 //box that pulls up beside list of friends on click
 //box with send button and convo input
 
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import './ChatBox.css'
 
 //pulls up incoming/outgoing messages, puts in an array, order chronologically, display
 //add to on send
 
-export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDetails, messages, selectedFriend }) {
+export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDetails, messages, setMessages, selectedFriend }) {
     const [messageContent, setMessageContent] = useState('')
     const apiUrl = import.meta.env.VITE_API_LINK;
+    const messageScrollRef = useRef(null); // Ref for the element to scroll to
+
+    const scrollToBottom = () => {
+        messageScrollRef.current?.scrollIntoView();
+    };
+
+    useEffect(() => {
+        scrollToBottom();
+    }, [messages]); // Re-scroll whenever messages change
 
     async function handleSubmit(e) {
         e.preventDefault()
@@ -30,24 +39,38 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
             })
             .then((response) => { 
                 console.log(response)
+                setMessages((prevMessages) => [...prevMessages, messageContent]);
+                console.log(messageContent)
                 setMessageContent('')
-                //TRIGGER A RERENDER
             })
         } catch(error) {
             console.log(error)
         }
     }
 
+    console.log(messages)
+
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
             <h2>{currentUserDetails.name}'s chat</h2>
             <div className="message-box">
-                {/* MAP MESSAGES */}
-                    {/* DIV message list */}
-                        {/* if messageid==friendid (css class that flexes it to the end) */}
-                        {/* else (no css class and it just flexes to the front) */}
-                    {/* /DIV */}
+                { messages.map((message) => (
+                    <div className="chat-item">
+                    { (message.senderId==selectedFriend.id) ?
+                        <div key={message.id} className="message-in-box friend-message">
+                            <span className="message-context"><b>{selectedFriend.name} says:</b></span>
+                            <div>{message.content}</div>
+                        </div>
+                        :
+                        <div key={message.id} className="message-in-box your-message">
+                            <span className="message-context"><b>{currentUserDetails.name} says:</b></span>
+                            <div>{message.content}</div>
+                        </div>
+                    }
+                    </div>
+                ))}
+                <div ref={messageScrollRef} />
             </div>
         {/* /LOADING */}
             <div className="message-inputs">

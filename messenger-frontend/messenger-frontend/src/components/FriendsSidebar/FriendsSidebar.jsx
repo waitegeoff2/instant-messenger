@@ -1,6 +1,7 @@
 import { useState } from "react";
 import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
+import { Link } from 'react-router-dom'
 
 export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
     const [email, setEmail] = useState('');
@@ -84,7 +85,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     const closeModal = () => setIsModalOpen(false);
 
     async function handleRequest(e){
-        //DOUBLE CHECK THIS IS IN RIGHT SPOT: closeModal()
+        closeModal()
         const token = localStorage.getItem('jwtToken');
         e.preventDefault();
         try {
@@ -111,6 +112,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     console.log(incomingRequests)
     return (
         <>
+        <Link to='/profile'> <h4>Update your profile</h4> </Link>
         {/* add user by email */}
         <button onClick={openModal}>Add a New Contact</button>
         <div className="friends-list">

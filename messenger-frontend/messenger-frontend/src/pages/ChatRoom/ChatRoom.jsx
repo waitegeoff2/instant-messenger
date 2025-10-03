@@ -76,7 +76,7 @@ export default function ChatRoom() {
     { authenticated ? (
       <>
       <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} setMessages={setMessages} setSelectedFriend={setSelectedFriend} />
-      <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} currentUserDetails={currentUserDetails} messages={messages} selectedFriend={selectedFriend} />
+      <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} currentUserDetails={currentUserDetails} messages={messages} setMessages={setMessages} selectedFriend={selectedFriend} />
       </>
     ) : (
       <LoginForm setAuthenticated={setAuthenticated} />

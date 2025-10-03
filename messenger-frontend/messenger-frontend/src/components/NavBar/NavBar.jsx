@@ -14,15 +14,15 @@ export default function NavBar({ authenticated, setAuthenticated }) {
 
     return (
         <>
-            <div className="navBar">
-                <div className="navLinks">
+            <div className="nav-bar">
+                <div className="nav-links">
                     <div className="left-links">
-                        {/* put links if needed */}
+                        {/* { authenticated && <Link to='/profile'> <h4>Update your profile</h4> </Link> } */}
                     </div>
                     <div className="main-title">
                        <Link to='/'> <h2>GSN</h2> </Link>
                     </div>
-                    <div className="rightLinks">
+                    <div className="right-links">
                         { authenticated && <button className='logOutBtn' onClick={handleLogOut}>Log Out</button> }
                         {/* ADD DYNAMIC LOGIC FOR LOGIN/OUT */}
                         {/* {user ? ( <button className='logOutBtn' onClick={handleLogOut}>Log Out</button> ) : ( <Link to ="login">Login</Link> ) } */}
