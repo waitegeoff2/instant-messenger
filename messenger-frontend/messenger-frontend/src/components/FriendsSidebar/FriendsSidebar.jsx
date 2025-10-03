@@ -53,7 +53,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         }
     }
 
-    //new contact (eventually this will be triggered by person accepting it)
+    // MOVE TO DROPDOWN
     async function addContact(senderId, requestId) {
         console.log(senderId)
         //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
@@ -147,7 +147,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                     ))}
                 </div>
             </div>
-            {/* move these to drop downs */}
+            {/* MOVE TO DROPDOWN ABOVE, go through logic from start */}
             <div className="incoming-requests">
                 <h2>Your incoming contact requests:</h2>
                 { incomingRequests.map((request, index) =>(

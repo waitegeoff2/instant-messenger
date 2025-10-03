@@ -37,12 +37,19 @@ export default function DropDown({ incomingRequests, onSelect, placeholder }) {
             {isOpen && (
                 <ul className="dropdown-menu">
                 {incomingRequests.map((request) => (
-                    <li
-                    key={request.id}
-                    onClick={() => handleOptionClick(request)}
-                    >
-                    {request.requestfrom.name}
+                    <li className="request-item" key={request.id}>
+                        {/* ORDER HORIZONTALLY WITH SMALL BUTTONS */}
+                        <div className="sidebar-name">Contact request from: {request.requestfrom.name}</div>
+                        <button onClick={() => addContact(request.requestfrom.id, request.id)}>Accept</button>
+                        {/* ONCLICK: Delete request */}
+                        <button>Deny</button>
                     </li>
+                    // <li
+                    // key={request.id}
+                    // onClick={() => handleOptionClick(request)}
+                    // >
+                    // {request.requestfrom.name}
+                    // </li>
                 ))}
                 </ul>
             )}
