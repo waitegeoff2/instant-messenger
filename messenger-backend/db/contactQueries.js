@@ -30,7 +30,10 @@ async function sendRequest(senderId, receiverId) {
     }
 }
 
-async function addContact(user1Id, user2Id) {
+async function addContact(user1Id, user2Id, requestId) {
+    console.trace(user1Id)
+    console.trace(user2Id)
+    //add to each other's contacts
     try {
         await prisma.user.update({
             where: {
@@ -66,19 +69,12 @@ async function addContact(user1Id, user2Id) {
         console.error("Couldn't add contact: ", error);
     }
 
-    //DELETE FROM EACH USER'S REQUESTS
+    //Delete this request
     try {
         await prisma.request.delete({
-            // where: {
-            //     id: user2Id,
-            // },
-            // data: {
-            //     contacts: {
-            //         connect: {
-            //             id: user1Id,
-            //         }
-            //     }
-            // }
+            where: {
+                id: requestId,
+            }
         })
     } catch(error) {
         console.error("Couldn't add contact: ", error);
