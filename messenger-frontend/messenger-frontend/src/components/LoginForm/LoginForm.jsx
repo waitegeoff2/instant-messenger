@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from 'react-router-dom'
+import './LoginForm.css'
 
 export default function LoginForm({ setAuthenticated }) {
     //handle submit (make post request to api, get JWT token back)
@@ -41,6 +42,7 @@ export default function LoginForm({ setAuthenticated }) {
 
     return (
     <div className="registration-section">
+        <div className="form-outline">
             <h2>Login:</h2>
             {errMessage && <span>{errMessage}</span>}
             <form className="registration-form" onSubmit={handleSubmit}>
@@ -67,10 +69,10 @@ export default function LoginForm({ setAuthenticated }) {
                         required
                     />
                 </div>
-                <button className="submit-btn" type="submit">Login</button>
+                <button className="submit-btn button-2000s" type="submit">Login</button>
             </form>
             <span>Not a member? <Link to ="/register">Register here.</Link></span>
-
         </div>
+    </div>
     )
 }

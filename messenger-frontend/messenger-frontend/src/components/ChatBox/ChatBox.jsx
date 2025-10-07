@@ -53,37 +53,48 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
-            <div className="message-box">
-                { messages.map((message) => (
-                    <div className="chat-item">
-                    { (message.senderId==selectedFriend.id) ?
-                        <div key={message.id} className="message-in-box friend-message">
-                            <span className="message-context"><b>{selectedFriend.name} says:</b></span>
-                            <div className="message-content">{message.content}</div>
+            <div className="receive-msg-section">
+                <div className="message-big-box">
+                    <div className="to-header"><b> To: { selectedFriend && selectedFriend.screenname }</b></div>
+                    <div className="message-item">                    <div className="message-box">
+                        { messages.map((message) => (
+                            <div key={message.id} className="chat-item">
+                            { (message.senderId==selectedFriend.id) ?
+                                <div key={message.id} className="message-in-box friend-message">
+                                    <span className="message-context"><b>{selectedFriend && selectedFriend.screenname} says:</b></span>
+                                    <div className="message-content">{message.content}</div>
+                                </div>
+                                :
+                                <div key={message.id} className="message-in-box your-message">
+                                    <span className="message-context"><b>{currentUserDetails.name} says:</b></span>
+                                    <div className="message-content">{message.content}</div>
+                                </div>
+                            }
+                            </div>
+                        ))}
                         </div>
-                        :
-                        <div key={message.id} className="message-in-box your-message">
-                            <span className="message-context"><b>{currentUserDetails.name} says:</b></span>
-                            <div className="message-content">{message.content}</div>
-                        </div>
-                    }
+                        <div ref={messageScrollRef} />
                     </div>
-                ))}
-                <div ref={messageScrollRef} />
+                </div>
+                <div className="friend-pic"></div>
             </div>
         {/* /LOADING */}
-            <div className="message-inputs">
-                <form onSubmit={handleSubmit}>
-                    <textarea
-                        id="messageContent"
-                        name="messageContent"
-                        value={messageContent}
-                        onChange={(e) => setMessageContent(e.target.value)}
-                        rows="5" // Optional: specify the number of visible text lines
-                        cols="50" // Optional: specify the visible width of the text area
-                    />
-                    <button className="button-2000s" type="submit">Send</button>
-                </form>
+            <div className="send-msg-section">
+                <div className="message-inputs">
+                    <form className="send-form" onSubmit={handleSubmit}>
+                            <textarea
+                                className="send-textarea"
+                                id="messageContent"
+                                name="messageContent"
+                                value={messageContent}
+                                onChange={(e) => setMessageContent(e.target.value)}
+                                rows="5" // Optional: specify the number of visible text lines
+                                cols="50" // Optional: specify the visible width of the text area
+                            />
+                            <button className="msg-send-btn button-2000s" type="submit">Send</button>
+                    </form>
+                </div>
+                <div className="your-pic"></div>
             </div>
         </div>
     )

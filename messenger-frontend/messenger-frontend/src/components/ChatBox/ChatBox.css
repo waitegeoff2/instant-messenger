@@ -1,19 +1,97 @@
-.message-box {
-    height: 500px;
-    width: 700px;
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.receive-msg-section {
+    display: flex;
+    gap: 3px;
+
+}
+
+.message-big-box {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid black;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.message-item {
+    height: 490px;
+    width: 690px;
+    overflow-y: auto;
     border: 1px solid black;
+    font-size: 17px;
+    border-top: none;
+    background-color: white;
+
+}
+
+.to-header {
+    background: linear-gradient(to bottom, #d4f2ff 0%, #7ee3ff 100%);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
 }
 
 .message-box {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    gap: 10px;
+    padding: 10px;
+    
 }
 
-.chat-item {
+.message-content {
+    width: 350px;
+    margin-left: 15px;
+}
+
+.send-msg-section {
+    display: flex;
+    gap: 3px;
+}
+
+.message-inputs {
+    display: flex;
+    align-items: center;
+    width: 690px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.send-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.send-textarea {
+    height: 150px;
+    width: 550px;
+}
+
+.friend-pic, .your-pic {
+    width: 150px;
+    height: 150px;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+/* .chat-item {
     display: flex;
     align-items: end;
     padding: 5px;
+} */
+
+.msg-send-btn {
+    height: 80px;
+    width: 100px;
 }
 
 .button-2000s {
@@ -37,4 +115,10 @@
 .button-2000s:active {
   background: linear-gradient(to bottom, #77c9ff 0%, #2cc0e9 100%);
   box-shadow: inset 0px 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.send-box {
+    width: 690px;
+    border: 1px solid black;
+    border-radius: 5px;
 }

@@ -3,6 +3,7 @@ import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 import { Link } from 'react-router-dom'
 import DropDown from "../DropDown/DropDown";
+import DropDownOutgoing from '../DropDownOutgoing/DropDownOutgoing'
 
 export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
     const [email, setEmail] = useState('');
@@ -19,8 +20,8 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
     //ADD FRIEND MODAL
 
     const handleDropDownSelect = (selectedValue) => {
-    console.log('Selected fruit:', selectedValue);
-  };
+        console.log(selectedValue);
+    };
 
     //useeffect to pull up friends
     async function openConvo(contactId) {
@@ -53,34 +54,34 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         }
     }
 
-    // MOVE TO DROPDOWN
-    async function addContact(senderId, requestId) {
-        console.log(senderId)
-        //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
-        const token = localStorage.getItem('jwtToken');
-        console.log(token)
-        try {
-            //if validation form returns true, continue with submission
-            await fetch(`${apiUrl}/contact/addfriend`, { 
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify({ senderId, requestId }), 
-            })
-            .then((response) => {
-                return response.json();
-            })
-            .then((response) => { 
-                console.log(response)
-                //TRIGGER A NEW RENDER
-                // navigate('/');
-            })
-        } catch(error) {
-            console.log(error)
-        }
-    }
+    // // MOVE TO DROPDOWN
+    // async function addContact(senderId, requestId) {
+    //     console.log(senderId)
+    //     //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
+    //     const token = localStorage.getItem('jwtToken');
+    //     console.log(token)
+    //     try {
+    //         //if validation form returns true, continue with submission
+    //         await fetch(`${apiUrl}/contact/addfriend`, { 
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //             'Authorization': `Bearer ${token}`
+    //         },
+    //         body: JSON.stringify({ senderId, requestId }), 
+    //         })
+    //         .then((response) => {
+    //             return response.json();
+    //         })
+    //         .then((response) => { 
+    //             console.log(response)
+    //             //TRIGGER A NEW RENDER
+    //             // navigate('/');
+    //         })
+    //     } catch(error) {
+    //         console.log(error)
+    //     }
+    // }
 
     //functions for contact request modal
 
@@ -100,7 +101,6 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                 headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
-                // Add any other necessary headers, e.g., Authorization tokens
                 },
                 body: JSON.stringify({ contactEmail }),
             })
@@ -115,57 +115,47 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         }
     }
 
-    console.log(incomingRequests)
+    console.log(friends)
     return (
         <>
-        <DropDown 
-        incomingRequests={incomingRequests}
-        onSelect={handleDropDownSelect}
-        placeholder="Select"
-        />
-        <div className="friends-sidebar-body">
-            <Link to='/profile'> <h4>Update your profile</h4> </Link>
-            {/* add user by email */}
-            <button onClick={openModal}>Add a New Contact</button>
-            <div className="friends-list">
-                <h2>Conversations:</h2>
-                <div className="friends-sidebar-list">
-                    { friends.map((friend,index) =>(
-                        <div key={friend.id} className="friends-sidebar">
-                        { (selectedItem==friend.id) ? 
-                            <div onClick={() => openConvo(friend.id)} className="selected-item sidebar-friend-item">
-                                <div className="sidebar-pic">Profile pic</div>
-                                <div className="sidebar-name">{friend.name}</div>
-                            </div>
-                            :
-                            <div onClick={() => openConvo(friend.id)} className="sidebar-friend-item">
-                                <div className="sidebar-pic">Profile pic</div>
-                                <div className="sidebar-name">{friend.name}</div>
-                            </div>
-                        }
-                        </div>
-                    ))}
+        <div className="friends-sidebar">
+            <div className="contacts-info">
+                <button className="add-btn button-2000s" onClick={openModal}>+ Add New Contact</button>
+                <div className="dropdowns">
+                    <DropDown 
+                    options={ incomingRequests }
+                    onSelect={ handleDropDownSelect }
+                    placeholder="Select"
+                    />
+                    <DropDownOutgoing 
+                    options={ sentRequests }
+                    onSelect={ handleDropDownSelect }
+                    placeholder="Select"
+                    />
                 </div>
+                <Link to='/profile'> <h4>Update your profile</h4> </Link>
             </div>
-            {/* MOVE TO DROPDOWN ABOVE, go through logic from start */}
-            <div className="incoming-requests">
-                <h2>Your incoming contact requests:</h2>
-                { incomingRequests.map((request, index) =>(
-                    <div key={request.id} className="request-item">
-                        <div className="sidebar-name">{request.requestfrom.name}</div>
-                        <button onClick={() => addContact(request.requestfrom.id, request.id)}>Accept</button>
-                        {/* ONCLICK: Delete request */}
-                        <button>Deny</button>
+            <div className="friends-sidebar-body">
+                {/* add user by email */}
+                <div className="friends-list">
+                    <h2>Conversations:</h2>
+                    <div className="friends-sidebar-list">
+                        { friends.map((friend,index) =>(
+                            <div key={friend.id} className="friends-sidebar">
+                            { (selectedItem==friend.id) ? 
+                                <div onClick={() => openConvo(friend.id)} className="selected-item sidebar-friend-item">
+                                    <div className="sidebar-name"><b>{(friend.screenname && friend.screename !== null) ? friend.screenname : friend.name}</b></div>
+                                </div>
+                                :
+                                <div onClick={() => openConvo(friend.id)} className="sidebar-friend-item">
+                                    <div className="sidebar-name"><b>{(friend.screenname && friend.screename !== null) ? friend.screenname : friend.name}</b></div>
+                                </div>
+                            }
+                            </div>
+                        ))}
                     </div>
-                ))}
-            </div>
-            <div className="pending-requests">
-                <h2>Your outgoing contact requests:</h2>
-                { sentRequests.map((request, index) =>(
-                    <div onClick={openConvo} key={request.id} className="request-item">
-                        <div className="sidebar-name">{request.requestto.name}</div>
-                    </div>
-                ))}
+                </div>
+                {/* MOVE TO DROPDOWN ABOVE, go through logic from start */}
             </div>
         </div>
         <ContactRequestModal isOpen={isModalOpen} onClose={closeModal}>
@@ -184,7 +174,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                             required
                         />
                      </div>
-                    <button type="submit">Send request</button>
+                    <button className="add-btn button-2000s" type="submit">Send request</button>
                 </form>
             </div>
         </ContactRequestModal>
