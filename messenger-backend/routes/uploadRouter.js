@@ -2,8 +2,6 @@ const { Router } = require("express");
 const uploadRouter = Router();
 const uploadController = require('../controllers/uploadController')
 const multer = require('multer');
-require('../config/multer')
-require('../config/supabase')
 const path = require('path');
 
 
