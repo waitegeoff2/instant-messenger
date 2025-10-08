@@ -36,6 +36,7 @@
     border-left: 1px solid black;
     border-right: 1px solid black;
     border-bottom: 1px solid black;
+    font-family: sans-serif;
 }
 
 .message-box {
@@ -74,13 +75,25 @@
 .send-textarea {
     height: 150px;
     width: 550px;
+    padding: 7px;
 }
 
 .friend-pic, .your-pic {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 150px;
     height: 150px;
     border: 1px solid black;
     border-radius: 5px;
+    background: linear-gradient(to bottom, #d4f2ff 0%, #7ee3ff 100%);
+}
+
+.profile-pic {
+    border: 1px solid black;
+    width: 140px;
+    height: 140px;
+    object-fit: fill;
 }
 
 /* .chat-item {

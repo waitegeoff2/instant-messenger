@@ -133,7 +133,6 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                     placeholder="Select"
                     />
                 </div>
-                <Link to='/profile'> <h4>Update your profile</h4> </Link>
             </div>
             <div className="friends-sidebar-body">
                 {/* add user by email */}
@@ -156,6 +155,9 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                     </div>
                 </div>
                 {/* MOVE TO DROPDOWN ABOVE, go through logic from start */}
+            </div>
+            <div className="profile-link">
+                <Link to='/profile'> <h4>Update your profile</h4> </Link>
             </div>
         </div>
         <ContactRequestModal isOpen={isModalOpen} onClose={closeModal}>

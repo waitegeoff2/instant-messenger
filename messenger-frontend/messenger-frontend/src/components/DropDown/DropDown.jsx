@@ -52,10 +52,8 @@ export default function DropDown({ options, onSelect, placeholder, setIncomingRe
             })
             .then((response) => { 
                 console.log(response)
+                //goes back to app and rerenders page
                 navigate('/')
-                //setIncomingRequests()
-                // setIncomingRequests() SET THEM TO REMOVE THAT ITEM
-                //trigger a new render here (SET STATE TO REMOVE THAT ITEM FROM )
             })
         } catch(error) {
             console.log(error)

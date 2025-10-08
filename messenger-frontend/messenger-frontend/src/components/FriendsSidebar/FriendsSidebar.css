@@ -34,6 +34,19 @@
     background-color: rgb(114, 174, 190);
 }
 
+.profile-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    border-radius: 5px;
+    border: 1px solid black;
+    margin-top: 20px;
+    height: 30px;
+    width: 200px;
+    background-color: rgb(132, 227, 254);       
+}
+
 /* when sidebar item is clicked */
 .selected-item {
     background-color: rgb(142, 219, 240);

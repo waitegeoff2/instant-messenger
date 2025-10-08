@@ -5,8 +5,36 @@ export default function ProfileEditor() {
     const [age, setAge] = useState()
     const [bio, setBio] = useState('')
     const [pic, setPic] = useState()
+    const [uploadMessage, setUploadMessage] = useState('');
+    const [selectedFile, setSelectedFile] = useState(null);
     const apiUrl = import.meta.env.VITE_API_LINK;
 
+    const handleFileChange = (event) => {
+            setSelectedFile(event.target.files[0]);
+    };
+
+    const handleUpload = async () => {
+            if (!selectedFile) {
+                setUploadMessage('Please select a file first!');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            try {
+                const response = await fetch('http://localhost:5000/upload', {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+                setUploadMessage(data.message);
+            } catch (error) {
+                console.error('Frontend upload error:', error);
+                setUploadMessage('Error uploading file.');
+            }
+    };
     
     async function handleSubmit(e) {
         e.preventDefault()
@@ -67,7 +95,11 @@ export default function ProfileEditor() {
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
                 />
-                
+                <label htmlFor="pic">Upload profile pic:</label>
+                <input id='pic' name='pic' type="file" onChange={handleFileChange} />
+                <button onClick={handleUpload}>Upload pic</button>
+                {uploadMessage && <p>{uploadMessage}</p>}
+
                 <button className="submitBtn" type="submit">Update details</button>
             </form>
     </>

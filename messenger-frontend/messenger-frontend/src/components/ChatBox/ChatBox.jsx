@@ -3,6 +3,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import './ChatBox.css'
+import gsn from '../../assets/msn.png'
 
 //pulls up incoming/outgoing messages, puts in an array, order chronologically, display
 //add to on send
@@ -54,7 +55,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
         {/* LOADING OR */}
             <div className="receive-msg-section">
                 <div className="message-big-box">
-                    <div className="to-header"><b> To: { selectedFriend && selectedFriend.screenname }</b></div>
+                    <div className="to-header"><b> To: { selectedFriend && (selectedFriend.screenname === null ? selectedFriend.name : selectedFriend.screenname )}</b></div>
                     <div className="message-item">                    <div className="message-box">
                         { messages.map((message) => (
                             <div key={message.id} className="chat-item">
@@ -75,7 +76,9 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
                         <div ref={messageScrollRef} />
                     </div>
                 </div>
-                <div className="friend-pic"></div>
+                <div className="friend-pic">
+                    <img className="profile-pic" src={gsn} alt="The chat recipient's profile picture" />
+                </div>
             </div>
         {/* /LOADING */}
             <div className="send-msg-section">
@@ -93,7 +96,9 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
                             <button className="msg-send-btn button-2000s" type="submit">Send</button>
                     </form>
                 </div>
-                <div className="your-pic"></div>
+                <div className="your-pic">
+                    <img className="profile-pic" src={gsn} alt="Your profile picture." />
+                </div>
             </div>
         </div>
     )
