@@ -23,7 +23,7 @@ export default function ProfileEditor() {
             formData.append('file', selectedFile);
 
             try {
-                const response = await fetch('http://localhost:5000/upload', {
+                const response = await fetch(`${apiUrl}/upload`, {
                     method: 'POST',
                     body: formData,
                 });
@@ -96,7 +96,7 @@ export default function ProfileEditor() {
                     onChange={(e) => setBio(e.target.value)}
                 />
                 <label htmlFor="pic">Upload profile pic:</label>
-                <input id='pic' name='pic' type="file" onChange={handleFileChange} />
+                <input id='file' name='file' type="file" onChange={handleFileChange} />
                 <button onClick={handleUpload}>Upload pic</button>
                 {uploadMessage && <p>{uploadMessage}</p>}
 
