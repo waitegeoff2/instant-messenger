@@ -3,6 +3,8 @@ const uploadRouter = Router();
 const uploadController = require('../controllers/uploadController')
 const multer = require('multer');
 const path = require('path');
+const passport = require("passport");
+require('../config/passport');
 
 
 const storage = multer.diskStorage({
@@ -16,6 +18,6 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-uploadRouter.post('', upload.single('file'), uploadController.uploadFile)
+uploadRouter.post('/', passport.authenticate('jwt', { session: false }), upload.single('file'),  uploadController.uploadFile)
 
 module.exports = uploadRouter;
