@@ -39,6 +39,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
             })
             .then((response) => { 
                 console.log(response)
+                //set local state variable for instant update. Data was saved to db too
                 setMessages((prevMessages) => [...prevMessages, { content: messageContent }]);
                 console.log(messageContent)
                 setMessageContent('')
@@ -47,8 +48,6 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
             console.log(error)
         }
     }
-
-    console.log(messages)
 
     return (
         <div className="chat-box"> 

@@ -25,59 +25,61 @@ export default function ChatRoom() {
     const [selectedFriend, setSelectedFriend] = useState()
   const [error, setError] = useState()
 
-    useEffect(() => {
-        const token = localStorage.getItem('jwtToken');
-        fetch(`${apiUrl}/chat`, { 
-                method: 'GET',
-                headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },     
-        })
-        .then((response) => {
-        if (response.status >= 400) {
-            throw new Error("server error");
-        }
-        return response.json();
-        })
-        .then((response) => {
-            console.log(response)
-            setFriends(response.contacts.contacts)
-            setIncomingRequests(response.requests.receivedRequests)
-            setSentRequests(response.requests.sentRequests)
-            setAuthenticated(true)
-        })
-        .catch((error) => setError(error))
-    }, [authenticated]);
+  //fetch details to load initial chat page (users' friends, friend requests, and sent requests)
+  useEffect(() => {
+      const token = localStorage.getItem('jwtToken');
+      fetch(`${apiUrl}/chat`, { 
+              method: 'GET',
+              headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+          },     
+      })
+      .then((response) => {
+      if (response.status >= 400) {
+          throw new Error("server error");
+      }
+      return response.json();
+      })
+      .then((response) => {
+          console.log(response)
+          setFriends(response.contacts.contacts)
+          setIncomingRequests(response.requests.receivedRequests)
+          setSentRequests(response.requests.sentRequests)
+          setAuthenticated(true)
+      })
+      .catch((error) => setError(error))
+  }, [authenticated]);
 
-    useEffect(() => {
-        const token = localStorage.getItem('jwtToken');
-        fetch(`${apiUrl}/chat/user`, { 
-                method: 'GET',
-                headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },     
-        })
-        .then((response) => {
-        if (response.status >= 400) {
-            throw new Error("server error");
-        }
-        return response.json();
-        })
-        .then((response) => {
-            console.log(response)
-            setCurrentUserDetails(response)
-        })
-        .catch((error) => setError(error))
-    }, [authenticated]);
+  //fetch details about the current user
+  useEffect(() => {
+      const token = localStorage.getItem('jwtToken');
+      fetch(`${apiUrl}/chat/user`, { 
+              method: 'GET',
+              headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+          },     
+      })
+      .then((response) => {
+      if (response.status >= 400) {
+          throw new Error("server error");
+      }
+      return response.json();
+      })
+      .then((response) => {
+          console.log(response)
+          setCurrentUserDetails(response)
+      })
+      .catch((error) => setError(error))
+  }, [authenticated]);
 
   return (
     <>
     { authenticated ? (
       <>
       <div className="chat-page-body">
-        <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} setMessages={setMessages} setSelectedFriend={setSelectedFriend} />
+        <FriendsSidebar friends={friends} sentRequests={sentRequests} incomingRequests={incomingRequests} setIncomingRequests={setIncomingRequests} currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} setMessages={setMessages} setSelectedFriend={setSelectedFriend} />
         <ChatBox currentConvo={currentConvo} setCurrentConvo={setCurrentConvo} currentUserDetails={currentUserDetails} messages={messages} setMessages={setMessages} selectedFriend={selectedFriend} />
       </div>
       </>

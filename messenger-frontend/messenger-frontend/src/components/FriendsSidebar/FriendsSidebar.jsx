@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import DropDown from "../DropDown/DropDown";
 import DropDownOutgoing from '../DropDownOutgoing/DropDownOutgoing'
 
-export default function FriendsSidebar({ friends, sentRequests, incomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
+export default function FriendsSidebar({ friends, sentRequests, incomingRequests, setIncomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
     const [email, setEmail] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [contactEmail, setContactEmail] = useState('');
@@ -47,7 +47,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                 console.log(response.messagedetails.friendDetails)
                 setSelectedFriend(response.messagedetails.friendDetails)
                 setMessages(response.messagedetails.messageHistory)
-                console.log('Chat selected.')
+                console.log('New chat selected.')
             })
         } catch(error) {
             console.log(error)
@@ -115,7 +115,6 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         }
     }
 
-    console.log(friends)
     return (
         <>
         <div className="friends-sidebar">
@@ -126,6 +125,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                     options={ incomingRequests }
                     onSelect={ handleDropDownSelect }
                     placeholder="Select"
+                    setIncomingRequests={ setIncomingRequests }
                     />
                     <DropDownOutgoing 
                     options={ sentRequests }

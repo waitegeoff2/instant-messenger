@@ -51,7 +51,7 @@ export default function SignUpForm() {
                 <li key={index}>{error.msg}</li>
             ))}
             </ul>
-            <form className="registration-form" onSubmit={handleSubmit}>
+            <form className="registration-form form-outline" onSubmit={handleSubmit}>
                 <label htmlFor="name">Full Name:</label>
                 <input 
                     type="text"
@@ -92,7 +92,7 @@ export default function SignUpForm() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
                 />
-                <button className="submitBtn" type="submit">Register</button>
+                <button className="submitBtn button-2000s" type="submit">Register</button>
             </form>
         </div>
     )
