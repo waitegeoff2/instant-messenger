@@ -44,10 +44,11 @@ async function getRequests(userId) {
 
         const receivedRequests = await prisma.request.findMany({
             where: {
-                    requesttoId: userId,
+                requesttoId: userId,
             },
             include: {
                 requestfrom: true,
+                
             }
         })
         return { sentRequests, receivedRequests }
@@ -86,6 +87,9 @@ async function getContactMessages(user1Id, contactId) {
     console.trace(user2Id)
     try {
         const friendDetails = await prisma.user.findUnique({
+            omit: {
+                password: true,
+            },
             where: {
                 id: user2Id,
             }

@@ -9,9 +9,8 @@ async function findUserByEmail(userEmail) {
             select: {
                 id: true,
             }
-        })
-            
-            return user2Id.id;
+        }) 
+        return user2Id.id;
     } catch (error) {
         console.error("Couldn't find user:", error);
     }
@@ -36,6 +35,9 @@ async function addContact(user1Id, user2Id, requestId) {
     //add to each other's contacts
     try {
         await prisma.user.update({
+            omit: {
+                password: true,
+            },
             where: {
                 id: user1Id,
             },
