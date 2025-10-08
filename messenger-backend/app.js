@@ -6,25 +6,8 @@ const session = require("express-session");
 const passport = require("passport");
 require('dotenv').config();
 require('./config/passport');
-require('./config/multer')
-require('./config/supabase')
 const prisma = require('./db/prisma')
-const { PrismaSessionStore } = require('@quixo3/prisma-session-store');
 const cors = require('cors');
-
-// //multer/supabase
-// const multer = require('multer');
-// const { createClient } = require('@supabase/supabase-js');
-// const fs = require('fs'); // For reading temporary file
-
-// // Initialize Supabase client (move to different file)
-// const supabaseUrl = process.env.SUPABASE_URL;
-// const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-// const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-// const storage = multer.memoryStorage();
-// const upload = multer({ storage: storage });
-
 
 //this allows the app to parse form data into req.
 app.use(express.urlencoded({ extended: true }));
