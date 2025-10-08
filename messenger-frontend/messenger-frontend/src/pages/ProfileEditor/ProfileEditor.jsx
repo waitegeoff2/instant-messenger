@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './ProfileEditor.css'
 
 export default function ProfileEditor() {
     const [screenname, setScreenname] = useState('');
@@ -14,6 +15,8 @@ export default function ProfileEditor() {
     };
 
     const handleUpload = async () => {
+            const token = localStorage.getItem('jwtToken');
+
             if (!selectedFile) {
                 setUploadMessage('Please select a file first!');
                 return;
@@ -21,15 +24,26 @@ export default function ProfileEditor() {
 
             const formData = new FormData();
             formData.append('file', selectedFile);
+            console.log(formData)
 
             try {
-                const response = await fetch(`${apiUrl}/upload`, {
-                    method: 'POST',
-                    body: formData,
+                fetch(`${apiUrl}/upload`, { 
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
+                body: formData, 
+                })
+                .then((response) => {
+                    return response.json();
+                })
+                .then((response) => { 
+                    console.log(response)
+                    // navigate('/');
+                })
+                .catch((err) => {
+                    console.log(err);
                 });
-
-                const data = await response.json();
-                setUploadMessage(data.message);
             } catch (error) {
                 console.error('Frontend upload error:', error);
                 setUploadMessage('Error uploading file.');
@@ -65,43 +79,45 @@ export default function ProfileEditor() {
     <>
         {/* <h1>Your Profile</h1>
         <h2>{}</h2> */}
-        <h1>Update your profile</h1>
-        <form className="registration-form" onSubmit={handleSubmit}>
-                <label htmlFor="name">Screen Name:</label>
-                <input 
-                    type="text"
-                    id='screenname' 
-                    name='screenname'
-                    placeholder="Your username"
-                    value={screenname}
-                    onChange={(e) => setScreenname(e.target.value)}
-                    required
-                />
-                <label htmlFor="name">Age:</label>
-                <input 
-                    type="number"
-                    id='age' 
-                    name='age'
-                    value={age}
-                    onChange={(e) => setAge(e.target.value)}
-                    required
-                />
-                <label htmlFor="name">Bio:</label>
-                <input 
-                    type="text"
-                    id='bio' 
-                    name='bio'
-                    placeholder="Enter a short bio."
-                    value={bio}
-                    onChange={(e) => setBio(e.target.value)}
-                />
-                <label htmlFor="pic">Upload profile pic:</label>
-                <input id='file' name='file' type="file" onChange={handleFileChange} />
-                <button onClick={handleUpload}>Upload pic</button>
-                {uploadMessage && <p>{uploadMessage}</p>}
+        <div className="profile-section">
+            <h1>Update your profile</h1>
+            <form className="registration-form" onSubmit={handleSubmit}>
+                    <label htmlFor="name">Screen Name:</label>
+                    <input 
+                        type="text"
+                        id='screenname' 
+                        name='screenname'
+                        placeholder="Your username"
+                        value={screenname}
+                        onChange={(e) => setScreenname(e.target.value)}
+                        required
+                    />
+                    <label htmlFor="name">Age:</label>
+                    <input 
+                        type="number"
+                        id='age' 
+                        name='age'
+                        value={age}
+                        onChange={(e) => setAge(e.target.value)}
+                        required
+                    />
+                    <label htmlFor="name">Bio:</label>
+                    <input 
+                        type="text"
+                        id='bio' 
+                        name='bio'
+                        placeholder="Enter a short bio."
+                        value={bio}
+                        onChange={(e) => setBio(e.target.value)}
+                    />
+                    <label htmlFor="pic">Upload profile pic:</label>
+                    <input id='file' name='file' type="file" onChange={handleFileChange} />
+                    <button onClick={handleUpload}>Upload pic</button>
+                    {uploadMessage && <p>{uploadMessage}</p>}
 
-                <button className="submitBtn" type="submit">Update details</button>
+                    <button className="submitBtn" type="submit">Update details</button>
             </form>
+        </div>
     </>
     )
 }

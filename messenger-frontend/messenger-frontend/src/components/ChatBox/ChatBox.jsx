@@ -50,6 +50,10 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
         }
     }
 
+
+    console.log(currentUserDetails.profilepic)
+    console.log(selectedFriend)
+
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
@@ -97,7 +101,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
                     </form>
                 </div>
                 <div className="your-pic">
-                    <img className="profile-pic" src={gsn} alt="Your profile picture." />
+                    <img className="profile-pic" src={`http://localhost:3000/uploads/1759953697322.webp`} alt="Your profile picture." />
                 </div>
             </div>
         </div>
