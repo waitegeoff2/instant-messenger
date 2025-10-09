@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './ProfileEditor.css'
 
 export default function ProfileEditor() {
@@ -9,6 +10,7 @@ export default function ProfileEditor() {
     const [uploadMessage, setUploadMessage] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);
     const apiUrl = import.meta.env.VITE_API_LINK;
+    const navigate = useNavigate();
 
     const handleFileChange = (event) => {
             setSelectedFile(event.target.files[0]);
@@ -39,6 +41,7 @@ export default function ProfileEditor() {
                 })
                 .then((response) => { 
                     console.log(response)
+                    console.log('handle upload running')
                     // navigate('/');
                 })
                 .catch((err) => {
@@ -68,7 +71,8 @@ export default function ProfileEditor() {
         })
         .then((response) => { 
             console.log(response)
-            // navigate('/');
+            console.log('handle submit running')
+            navigate('/')
         })
         .catch((err) => {
             console.log(err);
@@ -112,10 +116,10 @@ export default function ProfileEditor() {
                     />
                     <label htmlFor="pic">Upload profile pic:</label>
                     <input id='file' name='file' type="file" onChange={handleFileChange} />
-                    <button onClick={handleUpload}>Upload pic</button>
+                    <button onClick={handleUpload} type='submit'>Update details</button>
                     {uploadMessage && <p>{uploadMessage}</p>}
-
-                    <button className="submitBtn" type="submit">Update details</button>
+{/* 
+                    <button className="submitBtn" type="submit">Update details</button> */}
             </form>
         </div>
     </>

@@ -1,6 +1,3 @@
-//box that pulls up beside list of friends on click
-//box with send button and convo input
-
 import { useState, useRef, useEffect } from "react"
 import './ChatBox.css'
 import gsn from '../../assets/msn.png'
@@ -13,8 +10,6 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
     const apiUrl = import.meta.env.VITE_API_LINK;
     const messageScrollRef = useRef(null); // Ref for the element to scroll to
     const userProfilePic = `${apiUrl}${currentUserDetails.profilepic}`
-    console.log(userProfilePic)
-    // console.log(friendProfilePic)
 
     const scrollToBottom = () => {
         messageScrollRef.current?.scrollIntoView();
@@ -53,10 +48,6 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
         }
     }
 
-
-  
-  
-
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
@@ -74,7 +65,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
                                     </div>
                                     :
                                     <div key={message.id} className="message-in-box your-message">
-                                        <span className="message-context"><b>{currentUserDetails.name} says:</b></span>
+                                        <span className="message-context"><b>{currentUserDetails.screenname === null ? currentUserDetails.name : currentUserDetails.screenname} says:</b></span>
                                         <div className="message-content">{message.content}</div>
                                     </div>
                                 }
@@ -98,8 +89,8 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
                                 name="messageContent"
                                 value={messageContent}
                                 onChange={(e) => setMessageContent(e.target.value)}
-                                rows="5" // Optional: specify the number of visible text lines
-                                cols="50" // Optional: specify the visible width of the text area
+                                rows="5" //rows in text area
+                                cols="50" // width
                             />
                             <button className="msg-send-btn button-2000s" type="submit">Send</button>
                     </form>

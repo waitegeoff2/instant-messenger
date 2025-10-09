@@ -7,7 +7,7 @@ export default function LoginForm({ setAuthenticated }) {
     //const{ setTriggerJwt } = useOutletContext();
     const [username, setUserName] = useState('');
     const [password, setPassword] = useState('');
-    const [errMessage, setErrMessage] = useState(null);
+    const [errMessage, setErrMessage] = useState('');
     const apiUrl = import.meta.env.VITE_API_LINK;
 
    async function handleSubmit(e) {
@@ -24,9 +24,11 @@ export default function LoginForm({ setAuthenticated }) {
                 return response.json();
             })
             .then((response) => { 
-                if(response==false) {
+                console.log(response)
+                if(response.message=='Unauthorized') {
                     setErrMessage('Invalid credentials')
                 } else {
+                    setErrMessage('')
                     setAuthenticated(true)
                     let data = response.token
                     localStorage.setItem('jwtToken', data)

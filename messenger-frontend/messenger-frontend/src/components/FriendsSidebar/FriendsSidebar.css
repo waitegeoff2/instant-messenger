@@ -44,7 +44,7 @@
     margin-top: 20px;
     height: 30px;
     width: 200px;
-    background-color: rgb(132, 227, 254);       
+    background: linear-gradient(to bottom, #d4f2ff 0%, #7ee3ff 100%);      
 }
 
 /* when sidebar item is clicked */
