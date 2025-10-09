@@ -1,7 +1,4 @@
-//?islogged in login page if not logged in
-//load chat room if not
-
-import { useState, useEffect, useContext } from 'react'
+import { useState, useEffect } from 'react'
 import LoginForm from '../../components/LoginForm/LoginForm'
 import FriendsSidebar from '../../components/FriendsSidebar/FriendsSidebar'
 import ChatBox from '../../components/ChatBox/ChatBox'
@@ -16,8 +13,10 @@ export default function ChatRoom() {
   const [friends, setFriends] = useState([])
   const [sentRequests, setSentRequests] = useState([])
   const [incomingRequests, setIncomingRequests] = useState([])
+  //common loading state to share among components, ADD THIS LOGIC IN
+  const [loading, setLoading] = useState(true)
   //details about the current chat you've selected
-    //chad id
+    //chat id
     const [currentConvo, setCurrentConvo] = useState()
     //message history between you both
     const [messages, setMessages] = useState([])

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './FriendsSidebar.css'
 import ContactRequestModal from '../ContactRequestModal/ContactRequestModal'
 import { Link } from 'react-router-dom'
@@ -6,24 +7,18 @@ import DropDown from "../DropDown/DropDown";
 import DropDownOutgoing from '../DropDownOutgoing/DropDownOutgoing'
 
 export default function FriendsSidebar({ friends, sentRequests, incomingRequests, setIncomingRequests, currentConvo, setCurrentConvo, setMessages, setSelectedFriend }) {
-    const [email, setEmail] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [contactEmail, setContactEmail] = useState('');
-    //for setting the current convo and making visible
     const apiUrl = import.meta.env.VITE_API_LINK;
-
-
+    const navigate = useNavigate()
     //for styling sidebar items
     const [selectedItem, setSelectedItem] = useState(null)
-
-    //accept friends prop
-    //ADD FRIEND MODAL
 
     const handleDropDownSelect = (selectedValue) => {
         console.log(selectedValue);
     };
 
-    //useeffect to pull up friends
+    //useeffect to pull up message history when you select a convo
     async function openConvo(contactId) {
         const token = localStorage.getItem('jwtToken');
         //for styling
@@ -54,43 +49,13 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
         }
     }
 
-    // // MOVE TO DROPDOWN
-    // async function addContact(senderId, requestId) {
-    //     console.log(senderId)
-    //     //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
-    //     const token = localStorage.getItem('jwtToken');
-    //     console.log(token)
-    //     try {
-    //         //if validation form returns true, continue with submission
-    //         await fetch(`${apiUrl}/contact/addfriend`, { 
-    //         method: 'POST',
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //             'Authorization': `Bearer ${token}`
-    //         },
-    //         body: JSON.stringify({ senderId, requestId }), 
-    //         })
-    //         .then((response) => {
-    //             return response.json();
-    //         })
-    //         .then((response) => { 
-    //             console.log(response)
-    //             //TRIGGER A NEW RENDER
-    //             // navigate('/');
-    //         })
-    //     } catch(error) {
-    //         console.log(error)
-    //     }
-    // }
-
-    //functions for contact request modal
-
     function openModal() {
         setIsModalOpen(true)
     }
 
     const closeModal = () => setIsModalOpen(false);
 
+    //to handle sending someone a contact request
     async function handleRequest(e){
         closeModal()
         const token = localStorage.getItem('jwtToken');
@@ -108,7 +73,7 @@ export default function FriendsSidebar({ friends, sentRequests, incomingRequests
                 return response.json();
             })
             .then((response) => {   
-                console.log(response)
+                navigate('/')
             })
         } catch(error) {
             console.log(error)

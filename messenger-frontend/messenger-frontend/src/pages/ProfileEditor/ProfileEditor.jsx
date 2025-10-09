@@ -6,7 +6,6 @@ export default function ProfileEditor() {
     const [screenname, setScreenname] = useState('');
     const [age, setAge] = useState()
     const [bio, setBio] = useState('')
-    const [pic, setPic] = useState()
     const [uploadMessage, setUploadMessage] = useState('');
     const [selectedFile, setSelectedFile] = useState(null);
     const apiUrl = import.meta.env.VITE_API_LINK;
@@ -116,10 +115,8 @@ export default function ProfileEditor() {
                     />
                     <label htmlFor="pic">Upload profile pic:</label>
                     <input id='file' name='file' type="file" onChange={handleFileChange} />
-                    <button onClick={handleUpload} type='submit'>Update details</button>
+                    <button className="button-2000s" onClick={handleUpload} type='submit'>Update details</button>
                     {uploadMessage && <p>{uploadMessage}</p>}
-{/* 
-                    <button className="submitBtn" type="submit">Update details</button> */}
             </form>
         </div>
     </>

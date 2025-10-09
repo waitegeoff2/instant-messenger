@@ -2,14 +2,12 @@ import { useState, useRef, useEffect } from "react"
 import './ChatBox.css'
 import gsn from '../../assets/msn.png'
 
-//pulls up incoming/outgoing messages, puts in an array, order chronologically, display
-//add to on send
-
 export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDetails, messages, setMessages, selectedFriend }) {
     const [messageContent, setMessageContent] = useState('')
     const apiUrl = import.meta.env.VITE_API_LINK;
     const messageScrollRef = useRef(null); // Ref for the element to scroll to
     const userProfilePic = `${apiUrl}${currentUserDetails.profilepic}`
+    const [loading, setLoading] = useState(true)
 
     const scrollToBottom = () => {
         messageScrollRef.current?.scrollIntoView();
@@ -19,6 +17,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
         scrollToBottom();
     }, [messages]); // Re-scroll whenever messages change
 
+    //handle sending a message in chat
     async function handleSubmit(e) {
         e.preventDefault()
         const token = localStorage.getItem('jwtToken');

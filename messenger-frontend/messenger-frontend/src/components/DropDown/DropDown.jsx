@@ -4,18 +4,11 @@ import { useNavigate } from "react-router-dom";
 
 export default function DropDown({ options, onSelect, placeholder, setIncomingRequests }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(null);
   const dropdownRef = useRef(null);
   const apiUrl = import.meta.env.VITE_API_LINK;
   const navigate = useNavigate();
 
   const toggleDropdown = () => setIsOpen(!isOpen);
-
-  const handleOptionClick = (option) => {
-    setSelectedOption(option);
-    onSelect(option.id);
-    setIsOpen(false);
-  };
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -31,7 +24,7 @@ export default function DropDown({ options, onSelect, placeholder, setIncomingRe
         };
     }, []);
 
-        // MOVE TO DROPDOWN
+    //when you accept or deny a friend request
     async function addContact(senderId, requestId) {
         console.log(senderId)
         //PUT THIS INTO THE REQ BODY BELOW AND UPDATE THE ROUTE TO USE IDS 
@@ -58,11 +51,7 @@ export default function DropDown({ options, onSelect, placeholder, setIncomingRe
         } catch(error) {
             console.log(error)
         }
-
-
     }
-
-    console.log(options)
 
     return (
         <div className="dropdown" ref={dropdownRef}>
@@ -76,19 +65,11 @@ export default function DropDown({ options, onSelect, placeholder, setIncomingRe
                 {(options.length > 0) ? 
                 options.map((request) => (
                     <li className="request-item" key={request.id}>
-                        {/* ORDER HORIZONTALLY WITH SMALL BUTTONS */}
                         <div className="sidebar-name"><b>Contact request from:</b> {request.requestfrom.name}</div>
-                        {/* GET THIS FUNCTION FROM OTHER PAGE AND TEST */}
                         <button className="button-2000s" onClick={() => addContact(request.requestfrom.id, request.id)}>Accept</button>
-                        {/* ONCLICK: Delete request */}
+                        {/* ONCLICK: Delete request ADD THIS LATER */}
                         <button className="button-2000s">Deny</button>
                     </li>
-                    // <li
-                    // key={request.id}
-                    // onClick={() => handleOptionClick(request)}
-                    // >
-                    // {request.requestfrom.name}
-                    // </li>
                 ))
                 :
                 <div className="request-item">No requests.</div>
