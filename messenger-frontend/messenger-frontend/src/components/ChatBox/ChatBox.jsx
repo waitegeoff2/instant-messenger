@@ -7,8 +7,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
     const apiUrl = import.meta.env.VITE_API_LINK;
     const messageScrollRef = useRef(null); // Ref for the element to scroll to
     const userProfilePic = `${apiUrl}${currentUserDetails.profilepic}`
-    const [loading, setLoading] = useState(true)
-
+    
     const scrollToBottom = () => {
         messageScrollRef.current?.scrollIntoView();
     };
