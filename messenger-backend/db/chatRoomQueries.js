@@ -82,6 +82,7 @@ async function getRequests(userId) {
     // }
 }
 
+//get message history and details about the friend you are sending to
 async function getContactMessages(user1Id, contactId) {
     console.trace(user1Id)
     const user2Id = parseInt(contactId)
@@ -131,9 +132,9 @@ async function getContactMessages(user1Id, contactId) {
     } catch(error) {
         console.error("Couldn't find contact requests: ", error);
     }
-    //get details about the person you're sending the message to (for display)
 }
 
+//add sent message to db
 async function sendMessage(user1Id, user2Id, messageContent) {
     try {
         await prisma.message.create({
