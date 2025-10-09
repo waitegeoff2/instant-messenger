@@ -49,6 +49,7 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
     return (
         <div className="chat-box"> 
         {/* LOADING OR */}
+        { selectedFriend ?
             <div className="receive-msg-section">
                 <div className="message-big-box">
                     <div className="to-header"><b> To: { selectedFriend && (selectedFriend.screenname === null ? selectedFriend.name : selectedFriend.screenname )}</b></div>
@@ -77,6 +78,22 @@ export default function ChatBox({ currentConvo, setCurrentConvo, currentUserDeta
                     <img className="profile-pic" src={ selectedFriend ? (selectedFriend.profilepic === null ? gsn : `${apiUrl}${selectedFriend.profilepic}`) : gsn } alt="The chat recipient's profile picture" />
                 </div>
             </div>
+            :
+            <div className="receive-msg-section">
+                <div className="message-big-box">
+                    <div className="to-header"><b> To: { selectedFriend && (selectedFriend.screenname === null ? selectedFriend.name : selectedFriend.screenname )}</b></div>
+                    <div className="message-item">                    
+                        <div className="message-box">
+                            <h2>Select a conversation to chat</h2>
+                        </div>
+                        <div ref={messageScrollRef} />
+                    </div>
+                </div>
+                <div className="friend-pic">
+                    <img className="profile-pic" src={ selectedFriend ? (selectedFriend.profilepic === null ? gsn : `${apiUrl}${selectedFriend.profilepic}`) : gsn } alt="The chat recipient's profile picture" />
+                </div>
+            </div>
+        }
         {/* /LOADING */}
             <div className="send-msg-section">
                 <div className="message-inputs">

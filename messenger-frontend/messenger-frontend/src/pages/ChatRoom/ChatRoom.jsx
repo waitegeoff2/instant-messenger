@@ -43,6 +43,7 @@ export default function ChatRoom() {
       .then((response) => {
           console.log(response)
           setFriends(response.contacts.contacts)
+          setSelectedFriend(null)
           setIncomingRequests(response.requests.receivedRequests)
           setSentRequests(response.requests.sentRequests)
           setAuthenticated(true)
