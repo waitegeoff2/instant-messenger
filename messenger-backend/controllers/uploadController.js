@@ -14,7 +14,7 @@ async function uploadFile(req, res, next) {
         //ADD TO DB
         await db.uploadFile(userId, filePath)
         //so you can update your profile pic state
-        //res.json(filePath)
+        res.json('Pic uploaded')
     } catch (error) {
         next(error)
     } 

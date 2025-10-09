@@ -23,6 +23,9 @@ app.use(express.static(assetsPath));
 
 app.use(express.urlencoded({ extended: false }));
 
+//telling Express to serve the uploads folder (multer uploads) as static content so React can access it
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
 //CURRENTUSER middleware: to allow access to currentUser in views to render the current user without having to pass it in
 // insert this code somewhere between where you instantiate the passport middleware 
 app.use((req, res, next) => {

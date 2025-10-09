@@ -8,7 +8,7 @@ const jwtSecret = process.env.JWT_SECRET; // Use a strong, environment variable 
 //add user
 loginRouter.post('/newuser', loginController.addUser)
 
-//log in CHANGE TO JWT*****
+//log in
 loginRouter.post(
       "/login",
   passport.authenticate("local", { session: false, failWithError: true }), (req, res) => {
@@ -19,15 +19,5 @@ loginRouter.post(
     return res.status(200).json({ message: 'Login successful', token: token });
     // If authentication succeeds, generate token
 });
-
-
-//log out (passport adds a logout function to the req object)
-//PRETTY SURE DON'T NEED THIS
-// loginRouter.get("/logout", (req, res, next) => {
-//   //WRONG LOGOUT FUNCTION (probably just remove token)
-//   
-//     return res.status(200).json({ message: 'Logout successful' });
-//   });
-// });
 
 module.exports = loginRouter;
