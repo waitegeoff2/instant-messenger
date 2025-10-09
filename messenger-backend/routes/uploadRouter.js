@@ -18,6 +18,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
+//upload file (save filepath to db and add to multer uploads folder)
 uploadRouter.post('/', passport.authenticate('jwt', { session: false }), upload.single('file'),  uploadController.uploadFile)
 
 module.exports = uploadRouter;

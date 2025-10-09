@@ -57,28 +57,29 @@ async function getRequests(userId) {
         console.error("Couldn't find contact requests: ", error);
     }
 
-    try {
-        const sentRequests = await prisma.request.findMany({
-            where: {
-                OR: [
-                {
-                    requestfromId: userId,
-                },
-                {
-                    requesttoId: userId,
-                },
-                // Add more conditions as needed
-                ],
-            },
-            include: {
-                requestfrom: true,
-                requestto: true,
-            }
-        })
-        return sentRequests;
-    } catch(error) {
-        console.error("Couldn't find contact requests: ", error);
-    }
+    //delete this part, unnecessary
+    // try {
+    //     const sentRequests = await prisma.request.findMany({
+    //         where: {
+    //             OR: [
+    //             {
+    //                 requestfromId: userId,
+    //             },
+    //             {
+    //                 requesttoId: userId,
+    //             },
+    //             // Add more conditions as needed
+    //             ],
+    //         },
+    //         include: {
+    //             requestfrom: true,
+    //             requestto: true,
+    //         }
+    //     })
+    //     return sentRequests;
+    // } catch(error) {
+    //     console.error("Couldn't find contact requests: ", error);
+    // }
 }
 
 async function getContactMessages(user1Id, contactId) {
