@@ -35,6 +35,7 @@ model User {
   requestto  Request[]  @relation("requestreceiver")
   outgoingmessage   Message[]  @relation("sender")
   incomingmessage   Message[]  @relation("receiver")
+  //online false UPDATE THIS EACH TIME THE USER IS ONLINE SO OTHER USERS CAN PULL THE INFO AND SEE
 }
 
 model Request {
